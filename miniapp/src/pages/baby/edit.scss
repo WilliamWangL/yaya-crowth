@@ -1,0 +1,48 @@
+@use '../../styles/tokens' as *;
+
+.avatar-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 18px;
+}
+
+.ava.xl {
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  font-size: 28px;
+}
+
+.form-card {
+  padding: 2px 14px;
+}
+
+.form-card .field {
+  min-height: 56px;
+}
+
+.req {
+  color: $red;
+  margin-left: 2px;
+}
+
+.name-input {
+  text-align: right;
+  font-size: 15px;
+}
+
+.seg.gender {
+  width: 148px;
+  padding: 2px;
+}
+
+.seg.relation {
+  width: 168px;
+  padding: 2px;
+}
+
+.seg .s {
+  padding: 6px 0;
+  font-size: 12px;
+}

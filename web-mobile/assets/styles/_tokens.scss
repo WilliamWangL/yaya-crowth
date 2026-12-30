@@ -1,0 +1,91 @@
+/* ============================================================
+   芽芽成长 · 设计令牌（与小程序端同源）
+   视觉基准：浅绿 #ABD582 / 浅橙 #FFDDBB / 奶油白 #FFFBF5 / 主文字 #333333
+   基准设计稿：375 × 812
+   ============================================================ */
+
+// —— 色彩 ——
+// 浅绿为主色（#ABD582），浅橙为辅助色（#FFDDBB），奶油白为底色（#FFFBF5）
+$cream: #FFFBF5;
+$cream-2: #FFF7ED;
+$white: #FFFFFF;
+$green-900: #3B5A1C;
+$green-700: #5E8C33;
+$green-600: #7FAF4A;
+$green-500: #ABD582;
+$green-400: #C7E4A6;
+$green-100: #EEF7E3;
+$green-50: #F7FBF1;
+$orange-700: #D9803A;
+$orange-600: #F9A868;
+$orange-500: #FFDDBB;
+$orange-100: #FFF3E8;
+$ink: #333333;
+$ink-2: #666666;
+$ink-3: #999999;
+$ink-4: #C4C4BC;
+$line: #F0EAE0;
+$line-2: #E7DFD2;
+$gold: #B9871F;
+$gold-100: #FDF3DE;
+$blue: #4B7BEC;
+$blue-100: #EDF2FE;
+$red: #D9564A;
+$red-100: #FDECEA;
+
+// —— 圆角（卡片 16 / 按钮 24 / 标签 12） ——
+$r-xs: 8px;
+$r-sm: 12px;
+$r-md: 16px;
+$r-lg: 20px;
+$r-xl: 26px;
+$r-btn: 24px;
+$r-tag: 12px;
+
+// —— 阴影 ——
+$sh-1: 0 2px 12px rgba(146, 122, 84, .06);
+$sh-2: 0 10px 26px rgba(146, 122, 84, .10);
+$sh-3: 0 18px 44px rgba(146, 122, 84, .14);
+
+// —— 数字字体：DIN / SF Pro Display ——
+$font-num: "DIN Alternate", "SF Pro Display", "SF Pro Text", -apple-system,
+  BlinkMacSystemFont, "PingFang SC", sans-serif;
+
+// —— 语义色 ——
+$status-estimated-bg: $gold-100;
+$status-estimated-fg: $gold;
+$status-pending-bg: $orange-100;
+$status-pending-fg: $orange-700;
+$status-confirmed-bg: $blue-100;
+$status-confirmed-fg: #3A62C4;
+$status-settled-bg: $green-100;
+$status-settled-fg: $green-700;
+$status-invalid-bg: #F4F2EC;
+$status-invalid-fg: $ink-3;
+$status-reversed-bg: $red-100;
+$status-reversed-fg: $red;
+
+// —— 混入 ——
+@mixin ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin clamp($n: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $n;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin num {
+  font-family: $font-num;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

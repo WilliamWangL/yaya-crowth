@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芽芽成长 · 小程序高保真设计图 V1.0</title>
+<link rel="stylesheet" href="./tokens.css">
+<style>
+/* —— 本页专用样式 —— */
+.login{height:100%;padding:34px 28px 34px;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 6%,#F0FAF3 0%,rgba(240,250,243,0) 46%),linear-gradient(180deg,#FFFDF8,#FFF9F0)}
+.login-brand{text-align:center;margin-top:18px}
+.logo-lg{width:66px;height:66px;border-radius:22px;background:linear-gradient(145deg,#8AD3AB,#3D8560);color:#fff;font-size:28px;font-weight:700;display:grid;place-items:center;margin:0 auto;box-shadow:0 14px 30px rgba(61,133,96,.26)}
+.login-brand .ln{font-size:25px;font-weight:700;letter-spacing:.06em;margin-top:16px}
+.login-brand .ls{font-size:12.5px;color:var(--ink-3);letter-spacing:.08em;margin-top:7px}
+.login-art{flex:1;display:grid;place-items:center;padding:6px 0}
+.art-svg{width:100%;max-width:300px;height:auto}
+.login-cta{display:flex;flex-direction:column;gap:10px}
+.login-cta .btn.primary{height:48px;border-radius:15px;font-size:15px}
+.agree{font-size:10.5px;color:var(--ink-3);line-height:1.6;display:flex;gap:6px;align-items:flex-start;margin-top:4px;padding:0 2px}
+.agree .check{width:15px;height:15px;border-radius:5px;margin-top:1px}
+.agree .check .i{width:11px;height:11px}
+.agree a{color:var(--green-700)}
+.hero-name{font-size:19px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:7px}
+.hero-sub{font-size:11px;color:var(--ink-2);opacity:.8;margin-top:3px}
+.hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:11px}
+.switch-baby{margin-left:auto;height:26px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.86);font-size:10.5px;color:var(--green-700);display:flex;align-items:center;gap:3px;border:1px solid rgba(95,185,138,.24)}
+.mini-chart{margin-top:10px;background:rgba(255,255,255,.72);border-radius:12px;padding:8px 6px 4px}
+.recipe-title{font-size:13.5px;font-weight:600;line-height:1.35}
+.recipe-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.recipe-foot{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:10.5px;color:var(--ink-3)}
+.empty-hero{background:linear-gradient(150deg,#EFF9F2,#FFF8EC);border-radius:20px;padding:24px 18px 20px;text-align:center;position:relative;overflow:hidden}
+.empty-hero .art{width:92px;height:92px;margin:0 auto 12px;display:grid;place-items:center}
+.empty-hero .art svg{width:100%;height:100%}
+.empty-hero h3{font-size:16.5px;font-weight:650}
+.empty-hero p{font-size:11.5px;color:var(--ink-3);line-height:1.65;margin:7px auto 0;max-width:250px}
+.gline{stroke:#EDE7DB;stroke-width:1}
+.gband{fill:#E6F5EC}
+.gmid{stroke:#86CFA8;stroke-width:1.4;stroke-dasharray:4 3;fill:none}
+.guser{stroke:#FF9F62;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gpt{fill:#fff;stroke:#FF9F62;stroke-width:2}
+.axis{font-size:8px;fill:#B9BCB3}
+.chart-svg{width:100%;height:auto;display:block}
+.field-block{background:#fff;border-radius:14px;padding:2px 14px;box-shadow:var(--sh-1)}
+.field-block .field{min-height:54px}
+.field-block .field .v{flex:1;justify-content:flex-end}
+.num-input-wrap{display:flex;align-items:baseline;justify-content:flex-end;gap:4px;flex:1}
+.uploader{width:74px;height:74px;border-radius:12px;border:1.4px dashed var(--line-2);display:grid;place-items:center;color:var(--ink-4);background:#FBFAF6;gap:2px;font-size:9.5px}
+.uploader .i{width:20px;height:20px}
+.picker{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px}
+.pct-big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.pct-big small{font-size:15px;font-weight:600;margin-left:2px}
+.stat-quad{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat-quad .q{background:#fff;border-radius:12px;padding:10px 11px;box-shadow:var(--sh-1)}
+.stat-quad .q .k{font-size:10.5px;color:var(--ink-3)}
+.stat-quad .q .v{font-size:14.5px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.range-bar{height:8px;border-radius:99px;background:linear-gradient(90deg,#FFF1E6,#E6F5EC 32%,#E6F5EC 68%,#FFF1E6);position:relative;margin:14px 0 6px}
+.range-bar .mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--orange-500);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.range-lab{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.searchbar{height:38px;border-radius:12px;background:#fff;display:flex;align-items:center;gap:7px;padding:0 12px;font-size:12.5px;color:var(--ink-4);box-shadow:var(--sh-1)}
+.weekstrip{display:flex;gap:4px;background:#fff;border-radius:14px;padding:10px 8px;box-shadow:var(--sh-1)}
+.weekstrip .d{flex:1;text-align:center;padding:5px 0 6px;border-radius:10px}
+.weekstrip .d .w{font-size:9.5px;color:var(--ink-3)}
+.weekstrip .d .n{font-size:13px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.weekstrip .d .dt{width:4px;height:4px;border-radius:50%;background:var(--green-400);margin:4px auto 0}
+.weekstrip .d.on{background:var(--green-700)}
+.weekstrip .d.on .w,.weekstrip .d.on .n{color:#fff}
+.weekstrip .d.on .dt{background:#FFC79B}
+.meal{display:flex;gap:10px;padding:11px;background:#fff;border-radius:14px;box-shadow:var(--sh-1);align-items:center}
+.meal .thumb{width:56px;height:56px;border-radius:11px}
+.meal .thumb .i{width:24px;height:24px}
+.meal .done{width:22px;height:22px;border-radius:50%;border:1.6px solid var(--line-2);display:grid;place-items:center;color:#fff;flex:none}
+.meal .done.on{background:var(--green-600);border-color:var(--green-600)}
+.meal .done .i{width:13px;height:13px;stroke-width:2.6}
+.vhero{height:206px;position:relative;background:linear-gradient(150deg,#FFD7A8,#F0A263 60%,#E08A46);display:grid;place-items:center;color:rgba(255,255,255,.94)}
+.vhero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%,rgba(0,0,0,.22))}
+.vhero .top{position:absolute;top:6px;left:12px;right:12px;display:flex;align-items:center;z-index:2}
+.vhero .top .icbtn{background:rgba(255,255,255,.86);color:var(--ink);box-shadow:var(--sh-1)}
+.vhero .top .rt{margin-left:auto;display:flex;gap:8px}
+.vhero .big-i{width:64px;height:64px;opacity:.55;position:relative;z-index:1}
+.vhero .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.42);color:#fff;font-size:10px;padding:3px 7px;border-radius:6px;z-index:2;font-variant-numeric:tabular-nums}
+.vhero .cap{position:absolute;left:14px;bottom:12px;color:#fff;font-size:11px;z-index:2;display:flex;align-items:center;gap:5px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.ings{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.ings:last-child{border-bottom:0}
+.step{display:flex;gap:10px;padding:9px 0}
+.step .no{width:20px;height:20px;border-radius:50%;background:var(--green-100);color:var(--green-700);font-size:10.5px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:1px}
+.pcard{background:#fff;border-radius:14px;padding:11px;box-shadow:var(--sh-1);display:flex;gap:10px}
+.pcard .thumb{width:88px;height:88px;border-radius:11px}
+.pcard .nm{font-size:12.5px;font-weight:550;line-height:1.42}
+.pcard .ft{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.pcard .upd{font-size:9.5px;color:var(--ink-4);margin-top:5px;display:flex;gap:3px;align-items:center}
+.promo-strip{display:flex;align-items:center;gap:7px;background:linear-gradient(100deg,#FFF3E6,#FFF9F2);border-radius:11px;padding:9px 11px;font-size:11px;color:var(--orange-700)}
+.mrow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.grid-entries{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-radius:16px;padding:14px 6px;box-shadow:var(--sh-1)}
+.grid-entries .e{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:var(--ink-2);position:relative}
+.grid-entries .e .i{width:24px;height:24px}
+.grid-entries .e .badge-n{position:absolute;top:-3px;right:12px;min-width:15px;height:15px;border-radius:8px;background:var(--orange-500);color:#fff;font-size:9px;display:grid;place-items:center;padding:0 4px}
+.mini-tabs{display:flex;gap:6px;overflow:hidden;padding-bottom:2px}
+.mini-tabs .m{flex:none;font-size:11.5px;padding:6px 10px;border-radius:9px;background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.mini-tabs .m.on{background:var(--green-100);border-color:var(--green-400);color:var(--green-700);font-weight:600}
+.plan-day{background:#fff;border-radius:15px;padding:12px 13px;box-shadow:var(--sh-1);margin-bottom:10px}
+.plan-day .dh{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.plan-day .dh b{font-size:13px}
+.plan-day .dh span{font-size:10px;color:var(--ink-3)}
+.plan-meal{display:flex;align-items:center;gap:8px;padding:6px 0}
+.plan-meal .tag{flex:none}
+.plan-meal .nm{font-size:12px}
+.plan-meal .st{margin-left:auto;font-size:10px;color:var(--ink-3)}
+.snap{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-3)}
+.snap b{font-size:11.5px;color:var(--ink-2);font-weight:600}
+.member-perk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.member-perk .p{background:rgba(255,255,255,.10);border-radius:11px;padding:9px 4px;font-size:10px;color:#F3E5C2}
+.member-perk .p .i{width:18px;height:18px;margin-bottom:4px;color:#F6E4B8}
+.wallet-mini{display:flex;background:#fff;border-radius:16px;padding:14px 6px;box-shadow:var(--sh-1)}
+.wallet-mini .w{flex:1;text-align:center;border-right:1px solid var(--line)}
+.wallet-mini .w:last-child{border-right:0}
+.wallet-mini .k{font-size:10px;color:var(--ink-3)}
+.wallet-mini .v{font-size:16px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mine-top{background:linear-gradient(150deg,#E8F6EE,#FBF6EB 78%);border-radius:0 0 26px 26px;padding:6px 16px 20px;margin:0 -16px 14px}
+.mine-user{display:flex;align-items:center;gap:11px;margin-top:8px}
+.mine-user .nm{font-size:17px;font-weight:650;display:flex;align-items:center;gap:6px}
+.vip{display:inline-flex;align-items:center;gap:3px;height:18px;padding:0 6px;border-radius:5px;background:linear-gradient(120deg,#E7C983,#C9A256);color:#4A3A18;font-size:9.5px;font-weight:600}
+.settings-ic{margin-left:auto;color:var(--ink-2)}
+.amount-input{display:flex;align-items:baseline;gap:6px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+.amount-input .cur{font-size:22px;font-weight:600}
+.amount-input input{flex:1;border:0;background:transparent;font-family:inherit;font-size:40px;font-weight:700;letter-spacing:-.02em;outline:none;width:100%;color:var(--ink);font-variant-numeric:tabular-nums}
+.fav-tabs{display:flex;gap:14px;font-size:13px;color:var(--ink-3);padding:4px 2px 10px}
+.fav-tabs .on{color:var(--green-700);font-weight:600;position:relative}
+.fav-tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2.5px;border-radius:2px;background:var(--green-500)}
+.note-list{list-style:none;padding:0;margin:0;font-size:11px;color:var(--ink-3);line-height:1.85}
+.note-list li{position:relative;padding-left:11px}
+.note-list li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:var(--ink-4)}
+</style>
+</head>
+<body>
+
+<!-- ===== 图标精灵 ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6v8.9a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6.2H9.7V21H5.5A1.5 1.5 0 0 1 4 19.5z"/></symbol>
+<symbol id="i-growth" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6.5 16.5 10 12.5l3 2.2 5-7"/><path d="M15.5 7.7H18v2.5"/></symbol>
+<symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.6 11h16.8a8.4 8.4 0 0 1-8.4 8.4A8.4 8.4 0 0 1 3.6 11Z"/><path d="M8.4 7.6c0-1.3 1.1-1.7 1.1-3"/><path d="M12.4 6.8c0-1.3 1.1-1.7 1.1-3"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.2 8h13.6l-1 12.3a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.2c.7-3.8 3.6-5.7 7.2-5.7s6.5 1.9 7.2 5.7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 5.5 17 12l-7.5 6.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 7 12l7.5 6.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19.2 12z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.7-7.6-9.7A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 7.6 3.6c0 5-7.6 9.7-7.6 9.7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.6 16.4V11a5.4 5.4 0 0 1 10.8 0v5.4l1.5 2H5.1z"/><path d="M10 20.3a2.3 2.3 0 0 0 4 0"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.6h3.1L8.7 6h6.6l1.6 2.6H20v10.8H4z"/><circle cx="12" cy="13.6" r="3.1"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14.6" rx="2.6"/><path d="M4 10.4h16M8.6 3.8V7M15.4 3.8V7"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19h3.6L19 8.6 15.4 5 5 15.4z"/><path d="M13.6 6.8 17.2 10.4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.6v2.1M12 18.3v2.1M3.6 12h2.1M18.3 12h2.1M6.2 6.2l1.5 1.5M16.3 16.3l1.5 1.5M17.8 6.2l-1.5 1.5M7.7 16.3l-1.5 1.5"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.4" y="6" width="17.2" height="13" rx="3"/><path d="M3.4 10.2h17.2"/><circle cx="16.6" cy="14.7" r="1.2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v5.4c0 4.4-2.9 7.7-7 9.1-4.1-1.4-7-4.7-7-9.1V6.1z"/><path d="M9 12.1l2 2 4-4.2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2M12 7.9h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.4l4.6 4.6L19 7.4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.4V4.2M8.2 7.8 12 4l3.8 3.8"/><path d="M5 12.6v7.2h14v-7.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3.2" y="6.4" width="12.6" height="11.2" rx="2.6"/><path d="M15.8 11 20.8 8.3v7.4l-5-2.7z"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.4 8.4"/><path d="M18 13.6V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.4"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9.2 13.4 8 21l4-2.2L16 21l-1.2-7.6"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 4l1.9 5.1L19 11l-5.1 1.9L12 18l-1.9-5.1L5 11l5.1-1.9z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.4" width="14" height="10.2" rx="2.6"/><path d="M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.6h8l4 4v12.8H6z"/><path d="M14 3.6v4h4M9 13h6M9 16.4h4"/></symbol>
+<symbol id="i-wechat" viewBox="0 0 24 24"><path d="M4 11.4C4 7.8 7.6 5 12 5s8 2.8 8 6.4-3.6 6.4-8 6.4c-.9 0-1.8-.1-2.6-.4L5 19.2l1.2-3.2A6.7 6.7 0 0 1 4 11.4z"/><path d="M9 10.6h.01M15 10.6h.01"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 4-13 10a5 5 0 0 0 5 5c6 0 8-6 8-15z"/><path d="M7 19c1.5-4 4-7 8-9"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.5V5.5A1.5 1.5 0 0 1 5.5 4h3M15.5 4h3A1.5 1.5 0 0 1 20 5.5v3M20 15.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3"/><path d="M4 12h16"/></symbol>
+</defs></svg>
+
+<div class="page">
+  <header class="page-head">
+    <div class="brand">
+      <div class="logo">芽</div>
+      <div>
+        <h1>芽芽成长 · 小程序设计图</h1>
+        <p>0–6 岁婴幼儿成长记录与母婴返利 · 高保真 V1.0 · 375 × 812</p>
+      </div>
+    </div>
+    <nav class="page-nav">
+      <a href="./index.html">设计规范</a>
+      <a href="./miniapp.html" class="on">小程序</a>
+      <a href="./admin.html">运营后台</a>
+    </nav>
+  </header>
+  <div class="crumb">依据《婴幼儿成长与母婴返利小程序_产品技术方案_V1.0》第 3 章 PRD 输出，共 <b>23 屏</b>：5 大 Tab + 18 个核心流程页。所有合规要素（标准版本、购买披露、返利口径、免责声明）已纳入界面。</div>
+
+  <main class="gallery">
+
+    <!-- 00 登录 -->
+    <figure class="screen-card">
+      <figcaption><b>00</b> 启动与登录授权<span>Login</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="body flush">
+          <div class="login">
+            <div class="login-brand">
+              <div class="logo-lg">芽</div>
+              <div class="ln">芽芽成长</div>
+              <div class="ls">记录每一次长高，吃好每一餐</div>
+            </div>
+            <div class="login-art">
+              <svg class="art-svg" viewBox="0 0 300 170">
+                <circle cx="150" cy="94" r="66" fill="#EAF7EF"/>
+                <circle cx="86" cy="44" r="16" fill="#FFF1E6"/>
+                <circle cx="224" cy="58" r="9" fill="#DCEFE4"/>
+                <circle cx="246" cy="112" r="5" fill="#FFE3CB"/>
+                <path d="M150 152V82" stroke="#4E9C74" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M150 105c-27 2-41-12-43-33 23-3 39 11 43 33z" fill="#7FC49E"/>
+                <path d="M150 120c25 0 38-13 40-33-22-2-37 11-40 33z" fill="#5FB98A"/>
+                <circle cx="150" cy="68" r="9.5" fill="#FF9F62"/>
+                <path d="M150 68c4-4 9-4 12-2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+                <circle cx="150" cy="94" r="88" fill="none" stroke="#E6F5EC" stroke-width="1.2" stroke-dasharray="3 6"/>
+              </svg>
+            </div>
+            <div class="login-cta">
+              <button class="btn primary block"><svg class="i sm"><use href="#i-wechat"/></svg>微信一键登录</button>
+              <button class="btn plain block" style="height:38px;font-size:13px">先逛逛，稍后登录</button>
+              <label class="agree"><span class="check on"><svg class="i"><use href="#i-check"/></svg></span><span>我已阅读并同意<a>《用户协议》</a><a>《隐私政策》</a>与<a>《儿童个人信息处理规则》</a>，未同意前不收集宝宝信息</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 01 首页空态 -->
+    <figure class="screen-card">
+      <figcaption><b>01</b> 首页 · 未建档案<span>Home / Empty</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"></div><h2 class="l">早上好</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-bell"/></svg></button></div></div>
+        <div class="body">
+          <div class="row" style="gap:6px;margin:2px 2px 14px">
+            <span class="chip soft">今天 · 11月25日</span>
+            <span class="chip warm">育儿提示已更新</span>
+          </div>
+          <div class="empty-hero">
+            <div class="art">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="62" r="44" fill="#fff" opacity=".7"/>
+                <circle cx="60" cy="52" r="17" fill="#FFE0C6"/>
+                <path d="M43 52a17 17 0 0 1 34 0c0 3-2 4-4 4H47c-2 0-4-1-4-4z" fill="#7FC49E"/>
+                <circle cx="54" cy="55" r="1.8" fill="#5A5E55"/><circle cx="66" cy="55" r="1.8" fill="#5A5E55"/>
+                <path d="M57 61c1.8 1.6 4.2 1.6 6 0" stroke="#E08A46" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <path d="M46 84c4-6 9-9 14-9s10 3 14 9" stroke="#5FB98A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="96" cy="36" r="5" fill="#FFD7A8"/>
+                <circle cx="26" cy="42" r="3.5" fill="#CDEAD6"/>
+              </svg>
+            </div>
+            <h3>先为宝宝建个档案吧</h3>
+            <p>填写出生日期后，自动匹配月龄食谱、成长标准与百分位参考</p>
+            <button class="btn primary block mt16" style="height:42px"><svg class="i sm"><use href="#i-plus"/></svg>创建宝宝档案</button>
+            <div class="tiny muted mt10">1 分钟完成 · 仅监护人可见</div>
+          </div>
+
+          <div class="sec"><h3>可以先逛逛</h3><span class="more">全部好物<svg class="i xs"><use href="#i-chev"/></svg></span></div>
+          <div class="card sm">
+            <div class="cell" style="padding:8px 0">
+              <div class="thumb t1" style="width:46px;height:46px;border-radius:10px"><svg class="i" style="width:20px;height:20px"><use href="#i-bowl"/></svg></div>
+              <div class="grow"><div class="h3" style="font-size:13px">6–12 月龄辅食食谱</div><div class="tiny muted mt4">按月龄、食材、过敏原筛选</div></div>
+              <svg class="i sm chev"><use href="#i-chev"/></svg>
+            </div>
+            <div class="cell" style="padding:8px 0">
+              <div class="thumb t4" style="width:46px;height:46px;border-radius:10px"><svg class="i" style="width:20px;height:20px"><use href="#i-bag"/></svg></div>
+              <div class="grow"><div class="h3" style="font-size:13px">母婴好物与优惠</div><div class="tiny muted mt4">淘宝 / 京东 / 拼多多 实时价</div></div>
+              <svg class="i sm chev"><use href="#i-chev"/></svg>
+            </div>
+          </div>
+
+          <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>成长曲线与百分位为群体参考，不用于诊断；宝宝信息默认不公开。</span></div>
+        </div>
+        <div class="tabbar">
+          <a class="t on"><svg class="i"><use href="#i-home"/></svg>首页</a>
+          <a class="t"><svg class="i"><use href="#i-growth"/></svg>成长</a>
+          <a class="t"><svg class="i"><use href="#i-bowl"/></svg>辅食</a>
+          <a class="t"><svg class="i"><use href="#i-bag"/></svg>好物</a>
+          <a class="t"><svg class="i"><use href="#i-user"/></svg>我的</a>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 02 首页已建 -->
+    <figure class="screen-card">
+      <figcaption><b>02</b> 首页 · 已建档案<span>Home</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"></div><h2 class="l">早上好，小满妈妈</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-bell"/></svg></button></div></div>
+        <div class="body">
+          <div class="hero">
+            <div class="hero-top">
+              <div class="ava">满</div>
+              <div>
+                <div class="hero-name">小满<span class="pill">8 月龄</span></div>
+                <div class="hero-sub">男宝 · 2026-03-18 出生 · 身长测量</div>
+              </div>
+              <div class="switch-baby">切换<svg class="i xs"><use href="#i-arrow-down"/></svg></div>
+            </div>
+            <div class="hero-metrics">
+              <div class="m"><div class="v">71.2<small>cm</small></div><div class="k"><span>身高</span><span class="green">P52</span></div></div>
+              <div class="m"><div class="v">8.6<small>kg</small></div><div class="k"><span>体重</span><span class="green">P42</span></div></div>
+              <div class="m"><div class="v">44.1<small>cm</small></div><div class="k"><span>头围</span><span class="orange">P45</span></div></div>
+            </div>
+            <div class="mini-chart">
+              <svg class="chart-svg" viewBox="0 0 300 64" preserveAspectRatio="none">
+                <path d="M0 50c40-2 64-6 96-10s58-8 88-12 70-8 116-10" fill="none" stroke="#CFE9DA" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <path d="M0 46c30-14 62-17 96-18s62-3 96-8 62-7 108-8" fill="none" stroke="#7FC49E" stroke-width="1.6"/>
+                <path d="M8 44 40 40 72 34 104 31 136 26 172 24" fill="none" stroke="#FF9F62" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="172" cy="24" r="3" fill="#fff" stroke="#FF9F62" stroke-width="2"/>
+              </svg>
+              <div class="between" style="font-size:9.5px;color:var(--ink-3);padding:0 4px 2px"><span>身高趋势 · 近 6 次</span><span>11-20 更新</span></div>
+            </div>
+          </div>
+
+          <div class="sec"><h3>今日辅食</h3><span class="more">换一道<svg class="i xs"><use href="#i-chev"/></svg></span></div>
+          <div class="recipe">
+            <div class="thumb t1"><span class="badge">8–10月</span><svg class="i"><use href="#i-bowl"/></svg></div>
+            <div class="grow">
+              <div class="recipe-title">南瓜牛肉小米粥</div>
+              <div class="recipe-meta"><span class="tag green">补铁</span><span class="tag grey">泥糊</span><span class="tag orange">新食材</span></div>
+              <div class="recipe-foot"><svg class="i xs"><use href="#i-clock"/></svg>20 分钟 · 1 小碗 · 已过审</div>
+            </div>
+            <button class="icbtn ghost" style="align-self:center"><svg class="i sm"><use href="#i-chev"/></svg></button>
+          </div>
+
+          <div class="sec"><h3>精选好物</h3><span class="more">更多优惠<svg class="i xs"><use href="#i-chev"/></svg></span></div>
+          <div class="grid2">
+            <div class="rcard">
+              <div class="thumb t4" style="height:92px"><svg class="i"><use href="#i-bag"/></svg></div>
+              <div class="pad">
+                <div class="nm clamp2">婴儿恒温调奶器 智能保温</div>
+                <div class="price"><span class="now"><small>¥</small>129</span><span class="was">¥259</span></div>
+                <div class="row mt4" style="gap:4px"><span class="pf tao">淘宝</span><span class="rebate">预估返 ¥6.45</span></div>
+              </div>
+            </div>
+            <div class="rcard">
+              <div class="thumb t2" style="height:92px"><svg class="i"><use href="#i-leaf"/></svg></div>
+              <div class="pad">
+                <div class="nm clamp2">宝宝辅食硅胶软勺 2 支装</div>
+                <div class="price"><span class="now"><small>¥</small>29.9</span><span class="was">¥49</span></div>
+                <div class="row mt4" style="gap:4px"><span class="pf jd">京东</span><span class="rebate">预估返 ¥1.20</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="disclosure">含推广链接，通过链接购买可能产生佣金；价格与优惠以跳转页面为准</div>
+
+          <div class="banner mt12">
+            <div class="bg"></div><div class="bg2"></div>
+            <div class="grow" style="position:relative;z-index:1">
+              <div style="font-size:13.5px;font-weight:600">11 月成长报告已生成</div>
+              <div style="font-size:10.5px;opacity:.82;margin-top:3px">身高增长 0.8cm · 查看月度小结</div>
+            </div>
+            <button class="btn sm">查看</button>
+          </div>
+        </div>
+        <div class="tabbar">
+          <a class="t on"><svg class="i"><use href="#i-home"/></svg>首页</a>
+          <a class="t"><svg class="i"><use href="#i-growth"/></svg>成长</a>
+          <a class="t"><svg class="i"><use href="#i-bowl"/></svg>辅食</a>
+          <a class="t"><svg class="i"><use href="#i-bag"/></svg>好物</a>
+          <a class="t"><svg class="i"><use href="#i-user"/></svg>我的</a>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 03 成长主页 -->
+    <figure class="screen-card">
+      <figcaption><b>03</b> 成长 · 主页<span>Growth</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"></div><h2 class="l">成长</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-plus"/></svg></button></div></div>
+        <div class="body">
+          <div class="between" style="margin:2px 2px 10px">
+            <div><div class="h2" style="font-size:16px">小满的成长曲线</div><div class="mini-t muted mt4">8 月龄 · 最近记录 11-20</div></div>
+            <span class="chip soft" style="height:24px;font-size:11px">切换宝宝<svg class="i xs"><use href="#i-arrow-down"/></svg></span>
+          </div>
+          <div class="metric3">
+            <div class="m"><div class="k">身高</div><div class="v">71.2<small>cm</small></div><span class="p">P52</span></div>
+            <div class="m"><div class="k">体重</div><div class="v">8.6<small>kg</small></div><span class="p">P42</span></div>
+            <div class="m"><div class="k">头围</div><div class="v">44.1<small>cm</small></div><span class="p o">P45</span></div>
+          </div>
+
+          <div class="card mt12" style="padding:14px 14px 12px">
+            <div class="seg" style="margin-bottom:6px">
+              <div class="s on">身高</div><div class="s">体重</div><div class="s">头围</div>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 303 150">
+              <line x1="24" y1="30" x2="300" y2="30" class="gline"/>
+              <line x1="24" y1="60" x2="300" y2="60" class="gline"/>
+              <line x1="24" y1="90" x2="300" y2="90" class="gline"/>
+              <line x1="24" y1="120" x2="300" y2="120" class="gline"/>
+              <text x="0" y="33" class="axis">90</text>
+              <text x="0" y="63" class="axis">80</text>
+              <text x="0" y="93" class="axis">70</text>
+              <text x="0" y="123" class="axis">60</text>
+              <path d="M24 112C70 100 110 86 150 72 196 56 246 44 300 34V60C246 70 196 82 150 98 110 112 70 124 24 130Z" class="gband"/>
+              <path d="M24 122C70 112 110 98 150 86 196 72 246 60 300 50" class="gmid"/>
+              <path d="M24 120 78 112 132 100 188 88 242 80 286 74" class="guser"/>
+              <circle cx="24" cy="120" r="3.2" class="gpt"/>
+              <circle cx="78" cy="112" r="3.2" class="gpt"/>
+              <circle cx="132" cy="100" r="3.2" class="gpt"/>
+              <circle cx="188" cy="88" r="3.2" class="gpt"/>
+              <circle cx="242" cy="80" r="3.2" class="gpt"/>
+              <circle cx="286" cy="74" r="4" class="gpt" style="stroke-width:2.4"/>
+              <text x="24" y="145" class="axis" text-anchor="middle">0月</text>
+              <text x="110" y="145" class="axis" text-anchor="middle">8月</text>
+              <text x="196" y="145" class="axis" text-anchor="middle">16月</text>
+              <text x="282" y="145" class="axis" text-anchor="middle">24月</text>
+            </svg>
+            <div class="chart-legend">
+              <span class="lg"><i></i>P50 参考</span>
+              <span class="lg"><i class="dash"></i>P3–P97 区间</span>
+              <span class="lg"><i class="dot"></i>宝宝记录</span>
+              <span style="margin-left:auto;color:var(--green-700)">P52</span>
+            </div>
+            <div class="std-note"><svg class="i xs"><use href="#i-info"/></svg><span>标准：WHO 2006 男童 身长/身高-年龄 · 版本 v1.0 · 卧位身长；百分位为群体参考，不构成诊断。</span></div>
+          </div>
+
+          <div class="grid2 mt12">
+            <a class="card sm" style="display:flex;gap:9px;align-items:center">
+              <div style="width:32px;height:32px;border-radius:10px;background:var(--orange-100);color:var(--orange-700);display:grid;place-items:center;flex:none"><svg class="i sm"><use href="#i-trophy"/></svg></div>
+              <div><div class="h3" style="font-size:13px">身高参考</div><div class="mini-t muted">靶身高 · 情景</div></div>
+            </a>
+            <a class="card sm" style="display:flex;gap:9px;align-items:center">
+              <div style="width:32px;height:32px;border-radius:10px;background:var(--green-100);color:var(--green-700);display:grid;place-items:center;flex:none"><svg class="i sm"><use href="#i-doc"/></svg></div>
+              <div><div class="h3" style="font-size:13px">成长报告</div><div class="mini-t muted">11 月已生成</div></div>
+            </a>
+          </div>
+
+          <div class="sec"><h3>历史记录</h3><span class="more">全部 12 条<svg class="i xs"><use href="#i-chev"/></svg></span></div>
+          <div class="card" style="padding:2px 14px">
+            <div class="cell">
+              <div style="text-align:center;width:38px;flex:none"><div class="num" style="font-size:16px;font-weight:650">20</div><div class="mini-t muted">11月</div></div>
+              <div class="grow"><div class="t">71.2 cm · 8.6 kg</div><div class="s">头围 44.1 cm · 家庭测量</div></div>
+              <div class="end"><span class="tag green">P52</span><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+            <div class="cell">
+              <div style="text-align:center;width:38px;flex:none"><div class="num" style="font-size:16px;font-weight:650">18</div><div class="mini-t muted">10月</div></div>
+              <div class="grow"><div class="t">70.4 cm · 8.4 kg</div><div class="s">社区体检 · 卧位身长</div></div>
+              <div class="end"><span class="tag green">P50</span><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+            <div class="cell">
+              <div style="text-align:center;width:38px;flex:none"><div class="num" style="font-size:16px;font-weight:650">22</div><div class="mini-t muted">09月</div></div>
+              <div class="grow"><div class="t">68.9 cm · 8.1 kg</div><div class="s">家庭测量 · 同日 2 条</div></div>
+              <div class="end"><span class="tag green">P48</span><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+          </div>
+          <div style="height:6px"></div>
+        </div>
+        <div class="tabbar">
+          <a class="t"><svg class="i"><use href="#i-home"/></svg>首页</a>
+          <a class="t on"><svg class="i"><use href="#i-growth"/></svg>成长</a>
+          <a class="t"><svg class="i"><use href="#i-bowl"/></svg>辅食</a>
+          <a class="t"><svg class="i"><use href="#i-bag"/></svg>好物</a>
+          <a class="t"><svg class="i"><use href="#i-user"/></svg>我的</a>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 04 成长录入 -->
+    <figure class="screen-card">
+      <figcaption><b>04</b> 成长录入 · 三项指标<span>Record Form</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>新增长成记录</h2><div class="nav-r"><button class="text-btn">保存</button></div></div>
+        <div class="body">
+          <div class="label" style="margin-top:2px">测量信息</div>
+          <div class="field-block">
+            <div class="field"><span class="k">测量日期<em>*</em></span><span class="v picker">2026-11-25<svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+            <div class="field" style="display:block;padding:11px 0">
+              <div class="k" style="margin-bottom:8px">测量方式<em>*</em></div>
+              <div class="seg"><div class="s on">卧位身长</div><div class="s">立位身高</div></div>
+              <div class="helper">0–24 月龄建议卧位测量，与标准口径一致</div>
+            </div>
+          </div>
+
+          <div class="label">测量数据 · 至少填写一项</div>
+          <div class="field-block">
+            <div class="field">
+              <span class="k">身高<em>*</em></span>
+              <div class="num-input-wrap"><input class="input" value="71.2"><span class="unit">cm</span></div>
+            </div>
+            <div class="field">
+              <span class="k">体重</span>
+              <div class="num-input-wrap"><input class="input" value="8.6"><span class="unit">kg</span></div>
+            </div>
+            <div class="field">
+              <span class="k">头围</span>
+              <div class="num-input-wrap"><input class="input" placeholder="选填"><span class="unit">cm</span></div>
+            </div>
+          </div>
+          <div class="helper" style="display:flex;gap:5px;align-items:flex-start"><svg class="i xs" style="margin-top:2px"><use href="#i-info"/></svg><span>8 月龄男童参考范围：身长 66.0–76.0 cm，体重 7.1–10.9 kg；数值将做范围校验</span></div>
+
+          <div class="alert warn mt12"><svg class="i"><use href="#i-info"/></svg><span>2026-11-20 已有 1 条记录。保存时将询问「覆盖」或「新增一条」，不会静默覆盖。</span></div>
+
+          <div class="label">备注与照片</div>
+          <div class="card" style="padding:12px 14px">
+            <textarea class="textarea" placeholder="记录测量环境、工具或宝宝状态（选填）"></textarea>
+            <div class="row mt10" style="gap:10px">
+              <div class="uploader"><svg class="i"><use href="#i-camera"/></svg><span>添加照片</span></div>
+              <div class="mini-t muted" style="flex:1">照片仅家庭成员可见<br>可用于成长相册</div>
+            </div>
+          </div>
+          <div class="disc mt12"><svg class="i"><use href="#i-shield"/></svg><span>测量数据属于儿童个人信息，仅用于成长记录与参考展示，默认不对外公开。</span></div>
+        </div>
+        <div class="actionbar"><button class="btn primary block">保存记录</button></div>
+      </div>
+    </figure>
+
+    <!-- 05 历史列表 -->
+    <figure class="screen-card">
+      <figcaption><b>05</b> 成长记录 · 历史列表<span>History</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>成长记录</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-filter"/></svg></button></div></div>
+        <div class="body">
+          <div class="row" style="gap:6px;margin:2px 2px 4px">
+            <span class="chip on">全部</span><span class="chip">身高</span><span class="chip">体重</span><span class="chip">头围</span>
+            <span class="chip soft" style="margin-left:auto">12 条</span>
+          </div>
+
+          <div class="sec"><h3 style="font-size:13px;color:var(--ink-3);font-weight:500">2026 年 11 月</h3><span class="more">共 2 条</span></div>
+          <div class="card" style="padding:0 14px">
+            <div class="cell">
+              <div style="text-align:center;width:40px;flex:none"><div class="num" style="font-size:15px;font-weight:650">25</div><div class="mini-t muted">11月</div></div>
+              <div class="grow">
+                <div class="t" style="font-size:13.5px">71.5 cm · 8.7 kg · 44.2 cm</div>
+                <div class="s">今日 09:24 · 卧位身长 · 家庭测量</div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">身高 P54</span><span class="tag green">体重 P41</span><span class="tag grey">头围 P46</span></div>
+              </div>
+              <div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+            <div class="cell">
+              <div style="text-align:center;width:40px;flex:none"><div class="num" style="font-size:15px;font-weight:650">20</div><div class="mini-t muted">11月</div></div>
+              <div class="grow">
+                <div class="t" style="font-size:13.5px">71.2 cm · 8.6 kg</div>
+                <div class="s">家庭测量 · 已附照片 1 张</div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">身高 P52</span><span class="tag green">体重 P42</span></div>
+              </div>
+              <div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+          </div>
+
+          <div class="sec"><h3 style="font-size:13px;color:var(--ink-3);font-weight:500">2026 年 10 月</h3><span class="more">共 3 条</span></div>
+          <div class="card" style="padding:0 14px">
+            <div class="cell">
+              <div style="text-align:center;width:40px;flex:none"><div class="num" style="font-size:15px;font-weight:650">18</div><div class="mini-t muted">10月</div></div>
+              <div class="grow">
+                <div class="t" style="font-size:13.5px">70.4 cm · 8.4 kg · 43.9 cm</div>
+                <div class="s">社区体检 · 卧位身长 · 妇幼保健院</div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">身高 P50</span><span class="tag green">体重 P44</span></div>
+              </div>
+              <div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+            <div class="cell">
+              <div style="text-align:center;width:40px;flex:none"><div class="num" style="font-size:15px;font-weight:650">09</div><div class="mini-t muted">10月</div></div>
+              <div class="grow">
+                <div class="t" style="font-size:13.5px">69.8 cm · 8.3 kg</div>
+                <div class="s">家庭测量</div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">身高 P49</span></div>
+              </div>
+              <div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+          </div>
+
+          <div class="sec"><h3 style="font-size:13px;color:var(--ink-3);font-weight:500">2026 年 9 月</h3><span class="more">共 2 条</span></div>
+          <div class="card" style="padding:0 14px">
+            <div class="cell">
+              <div style="text-align:center;width:40px;flex:none"><div class="num" style="font-size:15px;font-weight:650">22</div><div class="mini-t muted">09月</div></div>
+              <div class="grow">
+                <div class="t" style="font-size:13.5px">68.9 cm · 8.1 kg · 43.4 cm</div>
+                <div class="s">家庭测量 · 同日 2 条，已合并展示</div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">身高 P48</span><span class="tag grey">体重 P43</span></div>
+              </div>
+              <div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            </div>
+          </div>
+          <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>记录按测量日期倒序展示；同一天可保留多条，编辑与删除需记录所有者操作。</span></div>
+        </div>
+        <div class="actionbar"><button class="btn primary block"><svg class="i sm"><use href="#i-plus"/></svg>记录一次测量</button></div>
+      </div>
+    </figure>
+
+    <!-- 06 百分位详情 -->
+    <figure class="screen-card">
+      <figcaption><b>06</b> 百分位详情 · 底部弹层<span>Percentile Sheet</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"></div><h2 class="l">成长</h2><div class="nav-r"></div></div>
+        <div class="body" style="filter:saturate(.9)">
+          <div class="metric3">
+            <div class="m"><div class="k">身高</div><div class="v">71.2<small>cm</small></div><span class="p">P52</span></div>
+            <div class="m"><div class="k">体重</div><div class="v">8.6<small>kg</small></div><span class="p">P42</span></div>
+            <div class="m"><div class="k">头围</div><div class="v">44.1<small>cm</small></div><span class="p o">P45</span></div>
+          </div>
+          <div class="card mt12" style="padding:14px">
+            <div class="seg" style="margin-bottom:6px"><div class="s on">身高</div><div class="s">体重</div><div class="s">头围</div></div>
+            <svg class="chart-svg" viewBox="0 0 303 120">
+              <line x1="24" y1="24" x2="300" y2="24" class="gline"/>
+              <line x1="24" y1="56" x2="300" y2="56" class="gline"/>
+              <line x1="24" y1="88" x2="300" y2="88" class="gline"/>
+              <path d="M24 92C70 78 110 66 150 54 196 40 246 30 300 22V46C246 54 196 66 150 80 110 92 70 102 24 108Z" class="gband"/>
+              <path d="M24 100C70 88 110 76 150 64 196 52 246 42 300 36" class="gmid"/>
+              <path d="M24 98 78 92 132 82 188 72 242 66 286 60" class="guser"/>
+              <circle cx="286" cy="60" r="4" class="gpt" style="stroke-width:2.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet" style="padding-bottom:30px">
+          <div class="grab"></div>
+          <div class="sheet-h"><h3>身高百分位</h3><button class="icbtn"><svg class="i sm"><use href="#i-close"/></svg></button></div>
+          <div class="mini-t muted">2026-11-20 · 8 月 12 天 · 卧位身长 71.2 cm</div>
+
+          <div class="row mt12" style="gap:14px;align-items:flex-end">
+            <div class="pct-big green">52<small>%</small></div>
+            <div style="padding-bottom:5px">
+              <div class="tiny sub">超过同月龄 <b>52%</b> 男童</div>
+              <div class="tiny muted">Z = 0.05 · 中位附近</div>
+            </div>
+            <span class="tag green" style="margin-left:auto;margin-bottom:8px">参考正常</span>
+          </div>
+
+          <div class="range-bar"><span class="mark" style="left:52%"></span></div>
+          <div class="range-lab"><span>P3</span><span>P25</span><span>P50</span><span>P75</span><span>P97</span></div>
+
+          <div class="stat-quad mt12">
+            <div class="q"><div class="k">生长标准</div><div class="v" style="font-size:12.5px">WHO 2006 男童</div></div>
+            <div class="q"><div class="k">标准版本</div><div class="v" style="font-size:12.5px">v1.0 · 2026-09 导入</div></div>
+            <div class="q"><div class="k">测量类型</div><div class="v" style="font-size:12.5px">卧位身长</div></div>
+            <div class="q"><div class="k">数据完整度</div><div class="v" style="font-size:12.5px">L / M / S 齐全</div></div>
+          </div>
+
+          <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>百分位表示在同年龄、同性别标准人群中的位置，属于群体参考，不用于诊断发育异常。若连续跨两条主要百分位线，建议咨询儿科医生。</span></div>
+          <button class="btn ghost block mt12" style="height:42px">查看标准与计算说明</button>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 07 身高参考 -->
+    <figure class="screen-card">
+      <figcaption><b>07</b> 身高参考 · 遗传与轨迹<span>Height Reference</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>身高参考</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-share"/></svg></button></div></div>
+        <div class="body">
+          <div class="alert warn"><svg class="i"><use href="#i-info"/></svg><span>以下为基于标准数据与父母身高的粗略参考，不是医学预测，不保证成年身高。</span></div>
+
+          <div class="label">遗传靶身高参考</div>
+          <div class="card" style="padding:16px 16px 14px">
+            <div class="between" style="align-items:flex-end">
+              <div>
+                <div class="mini-t muted">男童公式（父 + 母 + 13）÷ 2</div>
+                <div class="row" style="align-items:baseline;gap:4px;margin-top:2px"><span style="font-size:32px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums">172.5</span><span class="tiny muted">cm</span></div>
+                <div class="mini-t" style="color:var(--orange-700);margin-top:2px">参考区间 167.5 – 177.5 cm（±5 cm）</div>
+              </div>
+              <span class="tag gold">群体参考</span>
+            </div>
+            <div class="divider" style="margin:12px 0"></div>
+            <div class="between" style="font-size:11.5px;color:var(--ink-3)"><span>父亲 178 cm</span><span>母亲 162 cm</span><span>输入完整度 100%</span></div>
+          </div>
+
+          <div class="label">成长轨迹情景参考</div>
+          <div class="card" style="padding:5px 16px 12px">
+            <div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span class="sub" style="font-size:12.5px">2 岁</span><span class="num" style="font-size:13.5px;font-weight:600">87 – 92 cm</span></div>
+            <div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span class="sub" style="font-size:12.5px">3 岁</span><span class="num" style="font-size:13.5px;font-weight:600">95 – 101 cm</span></div>
+            <div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span class="sub" style="font-size:12.5px">5 岁</span><span class="num" style="font-size:13.5px;font-weight:600">108 – 115 cm</span></div>
+            <div class="between" style="padding:9px 0"><span class="sub" style="font-size:12.5px">成年</span><span class="num" style="font-size:13.5px;font-weight:600;color:var(--orange-700)">171 – 176 cm</span></div>
+            <div class="std-note"><svg class="i xs"><use href="#i-info"/></svg><span>按当前 P52 沿 WHO 2006 男童身长/身高曲线延伸，仅展示情景，非临床验证模型。</span></div>
+          </div>
+
+          <div class="card tint mt12" style="padding:12px 14px">
+            <div class="between"><span class="tiny sub">参考版本</span><span class="tiny muted">规则 v1.0 · 2026-11-20 生成</span></div>
+            <div class="between mt6"><span class="tiny sub">数据依据</span><span class="tiny muted">6 条测量 · WHO 2006 · 父母身高</span></div>
+          </div>
+
+          <div class="between mt12">
+            <span class="tiny muted">已保留 3 次历史快照，可对比趋势</span>
+            <span class="tiny green" style="display:flex;align-items:center;gap:2px">查看<svg class="i xs"><use href="#i-chev"/></svg></span>
+          </div>
+
+          <div class="disc mt12"><svg class="i"><use href="#i-shield"/></svg><span>遗传靶身高为人群层面的粗略参考。若生长曲线持续偏离或出现喂养困难，请咨询儿科或儿童保健专业人员。</span></div>
+        </div>
+        <div class="actionbar"><button class="btn line" style="flex:1">修改父母身高</button><button class="btn primary" style="flex:1.4">重新生成参考</button></div>
+      </div>
+    </figure>
+
+    <!-- 08 辅食列表 -->
+    <figure class="screen-card">
+      <figcaption><b>08</b> 辅食 · 食谱发现<span>Recipes</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"></div><h2 class="l">辅食</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-calendar"/></svg></button><button class="icbtn"><svg class="i"><use href="#i-search"/></svg></button></div></div>
+        <div class="body">
+          <div class="searchbar"><svg class="i sm"><use href="#i-search"/></svg>搜索食材、食谱或「补铁」</div>
+          <div class="chip-row mt10"><span class="chip on">8–10 月</span><span class="chip">6–8 月</span><span class="chip">10–12 月</span><span class="chip">12–18 月</span><span class="chip">18–24 月</span></div>
+          <div class="chip-row mt8"><span class="chip">全部</span><span class="chip">泥糊</span><span class="chip">粥面</span><span class="chip warm">手指食物</span><span class="chip">汤羹</span></div>
+
+          <div class="card tint mt12" style="display:flex;align-items:center;gap:10px;padding:12px 14px">
+            <div style="width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;color:var(--green-700);flex:none"><svg class="i sm"><use href="#i-calendar"/></svg></div>
+            <div class="grow"><div class="h3" style="font-size:13px">本周辅食计划</div><div class="mini-t muted mt4">已安排 5 / 7 餐 · 今天还差 1 餐</div></div>
+            <button class="btn sm ghost" style="background:#fff">去看看</button>
+          </div>
+
+          <div class="sec"><h3>适合 8 月龄</h3><span class="more">已排除未尝试过敏原<svg class="i xs"><use href="#i-chev"/></svg></span></div>
+          <div class="grid2">
+            <div class="rcard">
+              <div class="thumb t1"><span class="badge">补铁</span><svg class="i"><use href="#i-bowl"/></svg></div>
+              <div class="pad">
+                <div class="nm">南瓜牛肉小米粥</div>
+                <div class="meta"><span>20 分钟</span><i class="dot"></i><span>泥糊</span></div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">已过审</span><span class="tag grey">无蛋奶</span></div>
+              </div>
+            </div>
+            <div class="rcard">
+              <div class="thumb t2"><span class="badge">高铁</span><svg class="i"><use href="#i-leaf"/></svg></div>
+              <div class="pad">
+                <div class="nm">西兰花鸡肉碎碎面</div>
+                <div class="meta"><span>15 分钟</span><i class="dot"></i><span>颗粒</span></div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">已过审</span><span class="tag orange">含小麦</span></div>
+              </div>
+            </div>
+            <div class="rcard">
+              <div class="thumb t3"><span class="badge">手指食物</span><svg class="i"><use href="#i-bowl"/></svg></div>
+              <div class="pad">
+                <div class="nm">香甜南瓜蒸糕</div>
+                <div class="meta"><span>25 分钟</span><i class="dot"></i><span>软固体</span></div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">已过审</span><span class="tag orange">含鸡蛋</span></div>
+              </div>
+            </div>
+            <div class="rcard">
+              <div class="thumb t5"><span class="badge">补维C</span><svg class="i"><use href="#i-leaf"/></svg></div>
+              <div class="pad">
+                <div class="nm">苹果山药泥</div>
+                <div class="meta"><span>10 分钟</span><i class="dot"></i><span>泥糊</span></div>
+                <div class="row mt4" style="gap:4px"><span class="tag green">已过审</span><span class="tag grey">无蛋奶</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec"><h3>新食材尝试</h3><span class="more">换一批<svg class="i xs"><use href="#i-chev"/></svg></span></div>
+          <div class="recipe">
+            <div class="thumb t4"><span class="badge">新</span><svg class="i"><use href="#i-bowl"/></svg></div>
+            <div class="grow">
+              <div class="recipe-title">三文鱼豆腐羹（首次添加鱼类）</div>
+              <div class="recipe-meta"><span class="tag orange">新过敏原</span><span class="tag grey">需观察 3 天</span></div>
+              <div class="recipe-foot"><svg class="i xs"><use href="#i-info"/></svg>按「单一新食材」原则添加，记录反应</div>
+            </div>
+            <button class="icbtn ghost" style="align-self:center"><svg class="i sm"><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="disc mt12"><svg class="i"><use href="#i-shield"/></svg><span>食谱均已审核适用月龄、质地与过敏原；1 岁内不推荐蜂蜜，整粒坚果、整颗葡萄等高窒息风险形态不作为直接食用建议。</span></div>
+        </div>
+        <div class="tabbar">
+          <a class="t"><svg class="i"><use href="#i-home"/></svg>首页</a>
+          <a class="t"><svg class="i"><use href="#i-growth"/></svg>成长</a>
+          <a class="t on"><svg class="i"><use href="#i-bowl"/></svg>辅食</a>
+          <a class="t"><svg class="i"><use href="#i-bag"/></svg>好物</a>
+          <a class="t"><svg class="i"><use href="#i-user"/></svg>我的</a>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 09 辅食计划 -->
+    <figure class="screen-card">
+      <figcaption><b>09</b> 辅食 · 周计划与日历<span>Meal Plan</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>辅食计划</h2><div class="nav-r"><button class="text-btn">本周</button></div></div>
+        <div class="body">
+          <div class="weekstrip">
+            <div class="d"><div class="w">一</div><div class="n">23</div><div class="dt"></div></div>
+            <div class="d"><div class="w">二</div><div class="n">24</div><div class="dt"></div></div>
+            <div class="d on"><div class="w">三</div><div class="n">25</div><div class="dt"></div></div>
+            <div class="d"><div class="w">四</div><div class="n">26</div><div class="dt"></div></div>
+            <div class="d"><div class="w">五</div><div class="n">27</div></div>
+            <div class="d"><div class="w">六</div><div class="n">28</div></div>
+            <div class="d"><div class="w">日</div><div class="n">29</div></div>
+          </div>
+
+          <div class="between" style="margin:16px 2px 8px"><div class="h2" style="font-size:15px">今天 · 11月25日</div><span class="tag green">已安排 2 / 3 餐</span></div>
+          <div class="meal" style="margin-bottom:9px">
+            <div class="thumb t3"><svg class="i"><use href="#i-bowl"/></svg></div>
+            <div class="grow"><div class="mini-t muted">早餐 · 08:00</div><div class="h3" style="font-size:13px;margin-top:2px">南瓜小米粥</div></div>
+            <span class="done on"><svg class="i"><use href="#i-check"/></svg></span>
+          </div>
+          <div class="meal" style="margin-bottom:9px">
+            <div class="thumb t2"><svg class="i"><use href="#i-leaf"/></svg></div>
+            <div class="grow"><div class="mini-t muted">午餐 · 12:00</div><div class="h3" style="font-size:13px;margin-top:2px">西兰花鸡肉碎碎面</div></div>
+            <span class="done on"><svg class="i"><use href="#i-check"/></svg></span>
+          </div>
+          <div class="meal" style="margin-bottom:9px;border:1.4px dashed var(--line-2);box-shadow:none;background:#FFFDF8">
+            <div class="thumb" style="background:#F6F2E8;color:var(--ink-4)"><svg class="i"><use href="#i-plus"/></svg></div>
+            <div class="grow"><div class="mini-t muted">晚餐 · 17:30</div><div class="h3" style="font-size:13px;margin-top:2px;color:var(--ink-3)">添加一道食谱</div></div>
+            <button class="btn sm ghost">去选</button>
+          </div>
+
+          <div class="between" style="margin:18px 2px 8px"><div class="h2" style="font-size:15px">明天 · 11月26日</div><span class="mini-t muted">可随时替换</span></div>
+          <div class="card" style="padding:4px 14px">
+            <div class="plan-meal" style="border-bottom:1px dashed var(--line)"><span class="tag grey">早</span><span class="nm">苹果山药泥 + 母乳</span><span class="st">10 分钟</span></div>
+            <div class="plan-meal" style="border-bottom:1px dashed var(--line)"><span class="tag grey">午</span><span class="nm">牛肉蔬菜软饭</span><span class="st">25 分钟</span></div>
+            <div class="plan-meal"><span class="tag grey">晚</span><span class="nm">三文鱼豆腐羹</span><span class="st orange">新食材</span></div>
+          </div>
+
+          <div class="card warm mt12" style="padding:12px 14px;display:flex;gap:9px;align-items:flex-start">
+            <svg class="i sm" style="color:var(--orange-700);margin-top:1px"><use href="#i-info"/></svg>
+            <div><div class="tiny" style="font-weight:600;color:var(--orange-700)">新食材安排提示</div><div class="mini-t mt4" style="color:#8A5A28;line-height:1.6">明天晚餐为首次添加鱼类，请安排在白天并观察 3 天，避免同时引入其他新食材。</div></div>
+          </div>
+
+          <div class="disc mt12"><svg class="i"><use href="#i-shield"/></svg><span>计划仅为参考，不替代专业营养建议；过敏原未标记的食谱不会被宣称为「无过敏原」。</span></div>
+        </div>
+        <div class="actionbar"><button class="btn ghost" style="flex:1"><svg class="i sm"><use href="#i-plus"/></svg>手动添加</button><button class="btn primary" style="flex:1.4">智能排一周</button></div>
+      </div>
+    </figure>
+
+    <!-- 10 食谱详情 -->
+    <figure class="screen-card">
+      <figcaption><b>10</b> 食谱详情 · 视频与过敏原<span>Recipe Detail</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="body flush" style="padding-bottom:0">
+          <div class="vhero">
+            <div class="veil"></div>
+            <div class="top">
+              <button class="icbtn"><svg class="i sm"><use href="#i-back"/></svg></button>
+              <div class="rt"><button class="icbtn"><svg class="i sm"><use href="#i-heart"/></svg></button><button class="icbtn"><svg class="i sm"><use href="#i-share"/></svg></button></div>
+            </div>
+            <svg class="i big-i"><use href="#i-bowl"/></svg>
+            <div class="play"><div class="pb"><svg class="i fill"><use href="#i-play"/></svg></div></div>
+            <div class="cap"><svg class="i xs"><use href="#i-video"/></svg>制作视频 · 已审核</div>
+            <div class="dur">02:35</div>
+          </div>
+
+          <div style="padding:14px 16px 20px">
+            <div class="between" style="align-items:flex-start">
+              <div>
+                <div class="h1" style="font-size:19px">南瓜牛肉小米粥</div>
+                <div class="row mt6" style="gap:4px"><span class="tag green">8–10 月龄</span><span class="tag grey">泥糊</span><span class="tag orange">补铁</span></div>
+              </div>
+              <div style="text-align:right"><div class="mini-t muted">审核版本</div><div class="mini-t" style="font-weight:600">v1.2 · 11-18</div></div>
+            </div>
+
+            <div class="card mt12" style="padding:12px 4px;display:flex;text-align:center">
+              <div style="flex:1;border-right:1px solid var(--line)"><div class="mini-t muted">份量</div><div class="num" style="font-size:14px;font-weight:650;margin-top:2px">1 小碗</div></div>
+              <div style="flex:1;border-right:1px solid var(--line)"><div class="mini-t muted">热量</div><div class="num" style="font-size:14px;font-weight:650;margin-top:2px">96 kcal</div></div>
+              <div style="flex:1;border-right:1px solid var(--line)"><div class="mini-t muted">铁</div><div class="num" style="font-size:14px;font-weight:650;margin-top:2px">1.8 mg</div></div>
+              <div style="flex:1"><div class="mini-t muted">耗时</div><div class="num" style="font-size:14px;font-weight:650;margin-top:2px">20 min</div></div>
+            </div>
+
+            <div class="card tint mt12" style="padding:12px 14px">
+              <div class="between"><div class="h3" style="font-size:13px;display:flex;align-items:center;gap:5px"><svg class="i sm" style="color:var(--green-700)"><use href="#i-shield"/></svg>过敏原信息</div><span class="tag green">已审核</span></div>
+              <div class="mini-t mt6" style="color:var(--green-700);line-height:1.7">无麸质 · 无乳制品 · 无蛋 · 无坚果<br><span class="muted">依据 2026-11-18 配方审核；如更换品牌食材请重新核对配料表。</span></div>
+            </div>
+
+            <div class="sec"><h3>食材（约 1 小碗）</h3><span class="more">换算克数</span></div>
+            <div class="card" style="padding:2px 14px">
+              <div class="ings"><span>南瓜</span><span class="num muted">30 g</span></div>
+              <div class="ings"><span>牛里脊（剁碎）</span><span class="num muted">15 g</span></div>
+              <div class="ings"><span>小米</span><span class="num muted">15 g</span></div>
+              <div class="ings"><span>清水</span><span class="num muted">200 ml</span></div>
+            </div>
+
+            <div class="sec"><h3>制作步骤</h3><span class="more">共 4 步</span></div>
+            <div class="card" style="padding:8px 14px">
+              <div class="step"><span class="no">1</span><div class="tiny" style="line-height:1.65">小米冷水浸泡 10 分钟，南瓜去皮切小丁，牛肉剁成细碎末。</div></div>
+              <div class="step"><span class="no">2</span><div class="tiny" style="line-height:1.65">小米与南瓜加水小火煮 15 分钟至软烂，中途搅拌防粘底。</div></div>
+              <div class="step"><span class="no">3</span><div class="tiny" style="line-height:1.65">加入牛肉末继续煮 5 分钟，确保完全熟透，无粉红色。</div></div>
+              <div class="step"><span class="no">4</span><div class="tiny" style="line-height:1.65">用辅食机打成细腻泥糊，放至温热（不超过 40℃）再喂食。</div></div>
+            </div>
+
+            <div class="grid2 mt12">
+              <div class="card sm"><div class="mini-t muted">质地提示</div><div class="tiny mt4" style="line-height:1.6">细腻泥糊，可用勺背压碎测试无颗粒</div></div>
+              <div class="card sm"><div class="mini-t muted">保存方式</div><div class="tiny mt4" style="line-height:1.6">冷藏 24 小时；不建议反复加热</div></div>
+            </div>
+            <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>营养数据为估算值，来源：中国食物成分表（第 6 版），按上述份量计算；单份食谱不代表满足全部营养需求。</span></div>
+          </div>
+        </div>
+        <div class="actionbar">
+          <div class="icon-col"><svg class="i"><use href="#i-heart"/></svg>收藏</div>
+          <div class="icon-col"><svg class="i"><use href="#i-calendar"/></svg>排入计划</div>
+          <button class="btn primary grow">加入今日辅食</button>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 11 辅食日记 -->
+    <figure class="screen-card">
+      <figcaption><b>11</b> 辅食日记 · 反应记录<span>Food Diary</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>写辅食日记</h2><div class="nav-r"><button class="text-btn">历史</button></div></div>
+        <div class="body">
+          <div class="row" style="gap:6px;margin:2px 2px 12px"><span class="chip on">今天 11-25</span><span class="chip">昨天</span><span class="chip">选择日期</span></div>
+
+          <div class="label">餐次</div>
+          <div class="seg"><div class="s">早餐</div><div class="s on">午餐</div><div class="s">晚餐</div><div class="s">加餐</div></div>
+
+          <div class="between" style="margin:16px 2px 7px"><span class="label" style="margin:0">吃了什么</span><span class="mini-t green">从计划中带出</span></div>
+          <div class="card" style="padding:2px 14px">
+            <div class="cell" style="padding:11px 0">
+              <span class="check on"><svg class="i"><use href="#i-check"/></svg></span>
+              <div class="grow"><div class="t" style="font-size:13.5px">南瓜牛肉小米粥</div><div class="s">约 90 g · 已过审食谱</div></div>
+              <span class="tag green">已完成</span>
+            </div>
+            <div class="cell" style="padding:11px 0">
+              <span class="check on"><svg class="i"><use href="#i-check"/></svg></span>
+              <div class="grow"><div class="t" style="font-size:13.5px">苹果山药泥</div><div class="s">约 40 g</div></div>
+              <span class="tag grey">自选</span>
+            </div>
+            <div class="cell" style="padding:11px 0">
+              <span class="check"></span>
+              <div class="grow"><div class="t" style="font-size:13.5px">西兰花鸡肉碎碎面</div><div class="s">计划内 · 尚未进食</div></div>
+              <span class="tag grey">计划</span>
+            </div>
+          </div>
+          <div class="tiny green mt6" style="display:flex;align-items:center;gap:3px"><svg class="i xs"><use href="#i-plus"/></svg>添加其他食物 / 新食材</div>
+
+          <div class="label">摄入情况</div>
+          <div class="chip-row"><span class="chip">全部吃完</span><span class="chip on">吃了一半</span><span class="chip">只吃几口</span><span class="chip">拒绝</span></div>
+
+          <div class="label">反应与备注</div>
+          <div class="card" style="padding:12px 14px">
+            <textarea class="textarea" style="min-height:56px">午餐吃了约一半，对南瓜接受度较好，牛肉末略抗拒。进食后 30 分钟观察无皮疹。</textarea>
+            <div class="row mt8" style="gap:6px"><span class="chip" style="height:24px;font-size:11px">+ 无异常</span><span class="chip" style="height:24px;font-size:11px">+ 轻微吐奶</span><span class="chip" style="height:24px;font-size:11px">+ 皮疹</span></div>
+          </div>
+
+          <div class="alert danger mt12"><svg class="i"><use href="#i-info"/></svg><span>若出现皮疹、呕吐、腹泻、呼吸异常或面部肿胀，请立即停止进食并及时就医，不要仅依赖应用记录。</span></div>
+
+          <div class="card mt12" style="padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:30px;height:30px;border-radius:9px;background:var(--orange-100);color:var(--orange-700);display:grid;place-items:center;flex:none"><svg class="i sm"><use href="#i-camera"/></svg></div>
+            <div class="grow"><div class="h3" style="font-size:13px">附一张进食照片</div><div class="mini-t muted mt4">仅家庭协作者可见</div></div>
+            <span class="tag grey">选填</span>
+          </div>
+        </div>
+        <div class="actionbar"><button class="btn primary block">保存日记</button></div>
+      </div>
+    </figure>
+
+    <!-- 12 好物列表 -->
+    <figure class="screen-card">
+      <figcaption><b>12</b> 好物 · 三平台商品<span>Products</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"></div><h2 class="l">好物</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-search"/></svg></button><button class="icbtn"><svg class="i"><use href="#i-filter"/></svg></button></div></div>
+        <div class="body">
+          <div class="searchbar"><svg class="i sm"><use href="#i-search"/></svg>搜索奶瓶、辅食工具、纸尿裤</div>
+          <div class="seg mt10" style="background:#fff;box-shadow:var(--sh-1)">
+            <div class="s on">全部</div><div class="s">淘宝</div><div class="s">京东</div><div class="s">拼多多</div>
+          </div>
+          <div class="chip-row mt10"><span class="chip">喂养工具</span><span class="chip">辅食食材</span><span class="chip">洗护</span><span class="chip warm">纸尿裤</span><span class="chip">玩具</span></div>
+          <div class="between" style="margin:12px 2px 9px">
+            <div class="row" style="gap:4px"><span class="tiny" style="font-weight:600;color:var(--green-700)">预估返利从高到低</span><span class="mini-t muted">· 更新时间 10:08</span></div>
+            <span class="mini-t muted">筛选</span>
+          </div>
+
+          <div class="pcard" style="margin-bottom:10px">
+            <div class="thumb t4"><svg class="i"><use href="#i-bag"/></svg></div>
+            <div class="grow">
+              <div class="nm clamp2">婴儿恒温调奶器 智能保温 玻璃壶身 1.2L</div>
+              <div class="price"><span class="now"><small>¥</small>129</span><span class="was">¥259</span><span class="coupon">券 ¥30</span></div>
+              <div class="ft"><span class="pf tao">淘宝</span><span class="rebate">预估返 ¥6.45</span></div>
+              <div class="upd"><svg class="i xs"><use href="#i-clock"/></svg>11-25 10:20 更新 · 天猫超市</div>
+            </div>
+          </div>
+          <div class="pcard" style="margin-bottom:10px">
+            <div class="thumb t2"><svg class="i"><use href="#i-leaf"/></svg></div>
+            <div class="grow">
+              <div class="nm clamp2">宝宝辅食硅胶软勺 2 支装 食品级 带收纳盒</div>
+              <div class="price"><span class="now"><small>¥</small>29.9</span><span class="was">¥49</span><span class="coupon">券 ¥5</span></div>
+              <div class="ft"><span class="pf jd">京东</span><span class="rebate">预估返 ¥1.20</span></div>
+              <div class="upd"><svg class="i xs"><use href="#i-clock"/></svg>11-25 09:46 更新 · 京东自营</div>
+            </div>
+          </div>
+          <div class="pcard" style="margin-bottom:10px">
+            <div class="thumb t5"><svg class="i"><use href="#i-bowl"/></svg></div>
+            <div class="grow">
+              <div class="nm clamp2">婴儿手口湿巾 80 抽×6 包 无香型</div>
+              <div class="price"><span class="now"><small>¥</small>19.9</span><span class="was">¥39.9</span></div>
+              <div class="ft"><span class="pf pdd">拼多多</span><span class="rebate">预估返 ¥0.80</span></div>
+              <div class="upd"><svg class="i xs"><use href="#i-clock"/></svg>11-25 08:30 更新 · 品牌旗舰店</div>
+            </div>
+          </div>
+          <div class="pcard">
+            <div class="thumb t6"><svg class="i"><use href="#i-bag"/></svg></div>
+            <div class="grow">
+              <div class="nm clamp2">宝宝成长纪念相册 可写式 硬壳装</div>
+              <div class="price"><span class="now"><small>¥</small>45</span><span class="was">¥69</span><span class="coupon">券 ¥8</span></div>
+              <div class="ft"><span class="pf tao">淘宝</span><span class="rebate">预估返 ¥1.85</span></div>
+              <div class="upd"><svg class="i xs"><use href="#i-clock"/></svg>11-25 07:55 更新 · 文具旗舰店</div>
+            </div>
+          </div>
+          <div class="disclosure">商品价格、优惠与佣金来自联盟平台，存在延迟可能；失效商品将自动隐藏购买入口。<br>含推广链接，通过链接购买可能为平台带来佣金。</div>
+        </div>
+        <div class="tabbar">
+          <a class="t"><svg class="i"><use href="#i-home"/></svg>首页</a>
+          <a class="t"><svg class="i"><use href="#i-growth"/></svg>成长</a>
+          <a class="t"><svg class="i"><use href="#i-bowl"/></svg>辅食</a>
+          <a class="t on"><svg class="i"><use href="#i-bag"/></svg>好物</a>
+          <a class="t"><svg class="i"><use href="#i-user"/></svg>我的</a>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 13 商品详情 -->
+    <figure class="screen-card">
+      <figcaption><b>13</b> 商品详情 · 价格与返利口径<span>Product Detail</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="body flush" style="padding-bottom:0">
+          <div class="vhero" style="height:212px;background:linear-gradient(150deg,#D8E9F8,#8FB8DC 60%,#6E9CC7)">
+            <div class="veil"></div>
+            <div class="top"><button class="icbtn"><svg class="i sm"><use href="#i-back"/></svg></button><div class="rt"><button class="icbtn"><svg class="i sm"><use href="#i-share"/></svg></button></div></div>
+            <svg class="i big-i" style="width:78px;height:78px"><use href="#i-bag"/></svg>
+            <div class="cap">商品主图 · 1/5</div>
+            <div class="dur">图片仅供参考</div>
+          </div>
+
+          <div style="padding:14px 16px 20px">
+            <div class="price" style="margin-top:0;align-items:flex-end"><span class="now" style="font-size:26px"><small>¥</small>129</span><span class="was">¥259</span><span class="coupon" style="height:21px">券 ¥30</span></div>
+            <div class="mini-t muted mt4">券后价 · 满 159 可用 · 有效期至 11-30</div>
+            <div class="h2 mt8" style="font-size:16.5px;line-height:1.45">婴儿恒温调奶器 智能保温 玻璃壶身 1.2L</div>
+            <div class="row mt8" style="gap:5px"><span class="pf tao">淘宝</span><span class="tag grey">天猫超市</span><span class="tag green">已备案推广位</span></div>
+
+            <div class="card mt12" style="padding:13px 14px;background:linear-gradient(120deg,#FFF7EA,#FFFDF7)">
+              <div class="between">
+                <div><div class="mini-t" style="color:#A9671B">预估返利</div><div class="row" style="align-items:baseline;gap:3px;margin-top:1px"><span style="font-size:24px;font-weight:700;color:#A9671B;font-variant-numeric:tabular-nums">6.45</span><span class="tiny" style="color:#A9671B">元</span></div></div>
+                <span class="tag gold">预估 · 不可提现</span>
+              </div>
+              <div class="divider" style="margin:10px 0"></div>
+              <div class="between" style="font-size:10.5px;color:var(--ink-3);line-height:1.6"><span>按有效佣金 5% 估算</span><span>以联盟结算为准</span></div>
+              <div class="mini-t mt6" style="color:var(--ink-3);line-height:1.65">退款、取消、归因失败或平台判无效时，返利将失效或冲正。</div>
+            </div>
+
+            <div class="card mt12" style="padding:2px 14px">
+              <div class="field"><span class="k">价格更新时间</span><span class="v mini-t" style="color:var(--ink-3)">11-25 10:20</span></div>
+              <div class="field"><span class="k">优惠信息</span><span class="v mini-t" style="color:var(--ink-3)">券后 ¥129 · 包邮</span></div>
+              <div class="field"><span class="k">发货地 / 运费</span><span class="v mini-t" style="color:var(--ink-3)">浙江杭州 · 卖家包邮</span></div>
+              <div class="field"><span class="k">返利确认周期</span><span class="v mini-t" style="color:var(--ink-3)">确认收货后 7–30 天</span></div>
+            </div>
+
+            <div class="alert warn mt12"><svg class="i"><use href="#i-info"/></svg><span>购买前请核对型号、月龄适用与材质安全；本页为导购信息，交易与售后由对应平台卖家提供。</span></div>
+            <div class="disc mt12"><svg class="i"><use href="#i-shield"/></svg><span>本页含推广链接。推广链接由服务端生成并记录点击归因，小程序不保存联盟密钥或支付凭据。</span></div>
+          </div>
+        </div>
+        <div class="actionbar">
+          <div class="icon-col"><svg class="i"><use href="#i-heart"/></svg>收藏</div>
+          <button class="btn primary grow" style="flex-direction:column;gap:0;height:46px;line-height:1.2"><span>去淘宝购买</span><span style="font-size:9.5px;font-weight:400;opacity:.85">预估返 ¥6.45</span></button>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 14 跳转确认 -->
+    <figure class="screen-card">
+      <figcaption><b>14</b> 推广跳转 · 二次确认<span>Redirect Sheet</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>商品详情</h2><div class="nav-r"></div></div>
+        <div class="body flush" style="padding-bottom:0">
+          <div class="vhero" style="height:212px;background:linear-gradient(150deg,#D8E9F8,#8FB8DC 60%,#6E9CC7)">
+            <div class="veil"></div>
+            <svg class="i big-i" style="width:78px;height:78px"><use href="#i-bag"/></svg>
+            <div class="cap">商品主图 · 1/5</div>
+          </div>
+          <div style="padding:14px 16px 20px">
+            <div class="price" style="margin-top:0"><span class="now" style="font-size:26px"><small>¥</small>129</span><span class="was">¥259</span><span class="coupon" style="height:21px">券 ¥30</span></div>
+            <div class="h2 mt8" style="font-size:16.5px">婴儿恒温调奶器 智能保温 1.2L</div>
+            <div class="card mt12" style="padding:13px 14px">
+              <div class="between"><span class="mini-t muted">预估返利</span><span class="tiny" style="color:#A9671B;font-weight:600">¥6.45</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet" style="padding-bottom:28px">
+          <div class="grab"></div>
+          <div class="row" style="gap:10px;align-items:center">
+            <div style="width:38px;height:38px;border-radius:12px;background:#FFF0EC;color:#D2522B;display:grid;place-items:center;flex:none;font-size:12px;font-weight:700">淘</div>
+            <div class="grow"><div class="h3">即将前往淘宝</div><div class="mini-t muted mt4">淘宝联盟推广链接 · 由服务端生成</div></div>
+            <button class="icbtn"><svg class="i sm"><use href="#i-close"/></svg></button>
+          </div>
+
+          <div class="card mt12" style="padding:12px 14px">
+            <div class="row" style="gap:8px;align-items:flex-start"><span class="tag green" style="flex:none">1</span><div class="tiny" style="line-height:1.6">跳转后将打开淘宝商品页，价格与优惠以页面为准</div></div>
+            <div class="row mt8" style="gap:8px;align-items:flex-start"><span class="tag green" style="flex:none">2</span><div class="tiny" style="line-height:1.6">请在当前设备完成下单，归因更稳定；换设备或清除授权可能导致失效</div></div>
+            <div class="row mt8" style="gap:8px;align-items:flex-start"><span class="tag green" style="flex:none">3</span><div class="tiny" style="line-height:1.6">确认收货并过售后周期后，订单将在「返利中心」更新</div></div>
+          </div>
+
+          <div class="between mt12" style="padding:10px 2px">
+            <span class="tiny sub">本单预估返利</span>
+            <span class="row" style="gap:6px"><span style="font-size:17px;font-weight:700;color:#A9671B;font-variant-numeric:tabular-nums">¥6.45</span><span class="tag gold">预估</span></span>
+          </div>
+          <div class="disc"><svg class="i"><use href="#i-info"/></svg><span>并非所有订单都可返利；退款、取消、风控拦截、归因丢失或平台政策限制均可能导致失效，不构成收益承诺。</span></div>
+          <div class="btn-row mt12">
+            <button class="btn line" style="flex:1">取消</button>
+            <button class="btn primary" style="flex:1.6">继续前往<svg class="i sm"><use href="#i-external"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 15 我的 -->
+    <figure class="screen-card">
+      <figcaption><b>15</b> 我的 · 账户与资产<span>Profile</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="body" style="padding-top:0">
+          <div class="mine-top">
+            <div class="sb" style="height:38px;padding:0;justify-content:flex-end"><button class="icbtn settings-ic"><svg class="i"><use href="#i-gear"/></svg></button></div>
+            <div class="mine-user">
+              <div class="ava orange">满</div>
+              <div class="grow">
+                <div class="nm">小满妈妈<span class="vip"><svg class="i xs"><use href="#i-trophy"/></svg>会员</span></div>
+                <div class="mini-t muted mt4">已绑定 1 个宝宝 · 2 位家庭成员</div>
+              </div>
+              <svg class="i sm chev"><use href="#i-chev"/></svg>
+            </div>
+            <div class="wallet-mini mt12">
+              <div class="w"><div class="k">可提现</div><div class="v" style="color:var(--green-700)">32.80</div></div>
+              <div class="w"><div class="k">待确认</div><div class="v">18.60</div></div>
+              <div class="w"><div class="k">预估</div><div class="v" style="color:var(--orange-700)">6.45</div></div>
+            </div>
+          </div>
+
+          <div class="grid-entries">
+            <a class="e"><svg class="i" style="color:var(--green-600)"><use href="#i-user"/></svg>宝宝管理</a>
+            <a class="e"><svg class="i" style="color:var(--orange-600)"><use href="#i-heart"/></svg>收藏</a>
+            <a class="e"><svg class="i" style="color:var(--green-600)"><use href="#i-clock"/></svg>浏览记录</a>
+            <a class="e"><svg class="i" style="color:var(--ink-2)"><use href="#i-shield"/></svg>家庭协作</a>
+          </div>
+
+          <div class="card mt12" style="padding:2px 14px">
+            <div class="cell"><div class="ic"><svg class="i sm"><use href="#i-wallet"/></svg></div><div class="grow"><div class="t">返利中心</div><div class="s">32.80 元可提现 · 4 笔订单待确认</div></div><div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div></div>
+            <div class="cell"><div class="ic warm"><svg class="i sm"><use href="#i-external"/></svg></div><div class="grow"><div class="t">提现记录</div><div class="s">已提现 120.00 元 · 最近 11-10</div></div><div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div></div>
+            <div class="cell"><div class="ic grey"><svg class="i sm"><use href="#i-doc"/></svg></div><div class="grow"><div class="t">返利规则与说明</div><div class="s">确认周期 · 失效情形 · 手续费</div></div><div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div></div>
+          </div>
+
+          <div class="card mt12" style="padding:2px 14px">
+            <div class="cell"><div class="ic blue"><svg class="i sm"><use href="#i-trophy"/></svg></div><div class="grow"><div class="t">芽芽会员</div><div class="s">月度报告 · 相册容量 · 专属食谱</div></div><div class="end"><span class="tag gold">2027-03 到期</span><svg class="i sm chev"><use href="#i-chev"/></svg></div></div>
+            <div class="cell"><div class="ic grey"><svg class="i sm"><use href="#i-bell"/></svg></div><div class="grow"><div class="t">消息与提醒</div><div class="s">成长提醒已开启</div></div><div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div></div>
+            <div class="cell"><div class="ic grey"><svg class="i sm"><use href="#i-shield"/></svg></div><div class="grow"><div class="t">隐私与儿童信息</div><div class="s">授权管理 · 数据导出与删除</div></div><div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div></div>
+            <div class="cell"><div class="ic grey"><svg class="i sm"><use href="#i-info"/></svg></div><div class="grow"><div class="t">客服与帮助</div><div class="s">工作日 9:00–21:00</div></div><div class="end"><svg class="i sm chev"><use href="#i-chev"/></svg></div></div>
+          </div>
+          <div class="tiny muted center" style="padding:16px 0 4px">芽芽成长 v1.0.0 · 育儿参考工具</div>
+        </div>
+        <div class="tabbar">
+          <a class="t"><svg class="i"><use href="#i-home"/></svg>首页</a>
+          <a class="t"><svg class="i"><use href="#i-growth"/></svg>成长</a>
+          <a class="t"><svg class="i"><use href="#i-bowl"/></svg>辅食</a>
+          <a class="t"><svg class="i"><use href="#i-bag"/></svg>好物</a>
+          <a class="t on"><svg class="i"><use href="#i-user"/></svg>我的</a>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 16 返利中心 -->
+    <figure class="screen-card">
+      <figcaption><b>16</b> 返利中心 · 五档资金状态<span>Rebate</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>返利中心</h2><div class="nav-r"><button class="text-btn">规则</button></div></div>
+        <div class="body">
+          <div class="balance">
+            <div class="wl between" style="align-items:flex-start">
+              <div><div class="lab">可提现余额（元）</div><div class="amt"><small>¥</small>32.80</div></div>
+              <button class="wbtn">去提现</button>
+            </div>
+            <div class="split">
+              <div><div class="k">待确认</div><div class="v">18.60</div></div>
+              <div><div class="k">已结算累计</div><div class="v">152.80</div></div>
+              <div><div class="k">已提现</div><div class="v">120.00</div></div>
+            </div>
+          </div>
+
+          <div class="tabs-line mt16">
+            <span class="tb on">全部</span><span class="tb">预估</span><span class="tb">待确认</span><span class="tb">已结算</span><span class="tb">已提现</span><span class="tb">已失效</span>
+          </div>
+
+          <div class="ord">
+            <div class="thumb t4"><svg class="i"><use href="#i-bag"/></svg></div>
+            <div class="grow"><div class="tiny clamp2" style="font-weight:550;line-height:1.4">婴儿恒温调奶器 智能保温 1.2L</div><div class="mini-t muted mt4">淘宝 · 11-20 下单</div></div>
+            <div style="text-align:right"><div class="num" style="font-size:14px;font-weight:650;color:var(--orange-700)">+6.45</div><span class="tag grey mt4" style="display:inline-flex;margin-top:4px">预估</span></div>
+          </div>
+          <div class="ord">
+            <div class="thumb t2"><svg class="i"><use href="#i-leaf"/></svg></div>
+            <div class="grow"><div class="tiny clamp2" style="font-weight:550;line-height:1.4">宝宝辅食硅胶软勺 2 支装</div><div class="mini-t muted mt4">京东 · 11-18 下单</div></div>
+            <div style="text-align:right"><div class="num" style="font-size:14px;font-weight:650;color:var(--ink-2)">+1.20</div><span class="tag orange mt4" style="display:inline-flex;margin-top:4px">待确认</span></div>
+          </div>
+          <div class="ord">
+            <div class="thumb t5"><svg class="i"><use href="#i-bowl"/></svg></div>
+            <div class="grow"><div class="tiny clamp2" style="font-weight:550;line-height:1.4">婴儿手口湿巾 80 抽×6 包</div><div class="mini-t muted mt4">拼多多 · 11-12 下单</div></div>
+            <div style="text-align:right"><div class="num" style="font-size:14px;font-weight:650;color:var(--green-700)">+0.80</div><span class="tag green mt4" style="display:inline-flex;margin-top:4px">已结算</span></div>
+          </div>
+          <div class="ord">
+            <div class="thumb t6"><svg class="i"><use href="#i-bag"/></svg></div>
+            <div class="grow"><div class="tiny clamp2" style="font-weight:550;line-height:1.4">宝宝成长纪念相册 可写式</div><div class="mini-t muted mt4">淘宝 · 11-05 下单</div></div>
+            <div style="text-align:right"><div class="num" style="font-size:14px;font-weight:650;color:var(--ink-4);text-decoration:line-through">1.85</div><span class="tag grey mt4" style="display:inline-flex;margin-top:4px">已失效</span></div>
+          </div>
+          <div class="ord">
+            <div class="thumb t2"><svg class="i"><use href="#i-leaf"/></svg></div>
+            <div class="grow"><div class="tiny clamp2" style="font-weight:550;line-height:1.4">婴儿洗衣液 1L 无香型</div><div class="mini-t muted mt4">京东 · 10-28 下单</div></div>
+            <div style="text-align:right"><div class="num" style="font-size:14px;font-weight:650;color:var(--ink-2)">−2.40</div><span class="tag red mt4" style="display:inline-flex;margin-top:4px">已冲正</span></div>
+          </div>
+
+          <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>金额口径：预估、待确认、已结算均非可提现余额；仅「已结算」计入可用余额。退款或佣金调整将通过冲正流水记录，不删除历史。</span></div>
+          <div class="tiny muted center" style="padding:12px 0 4px">有疑问？查看返利规则或联系客服</div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 17 提现 -->
+    <figure class="screen-card">
+      <figcaption><b>17</b> 提现 · 金额与到账<span>Withdraw</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>提现</h2><div class="nav-r"><button class="text-btn">记录</button></div></div>
+        <div class="body">
+          <div class="card" style="padding:16px 16px 8px">
+            <div class="between"><span class="mini-t muted">可提现余额</span><span class="tiny green">已结算收入</span></div>
+            <div class="amount-input">
+              <span class="cur">¥</span>
+              <input value="32.80" readonly>
+              <span class="tiny green" style="flex:none">全部提现</span>
+            </div>
+            <div class="between" style="padding:10px 0 6px;font-size:10.5px;color:var(--ink-3)"><span>最低提现 20 元 · 手续费 0</span><span>本次可提 ¥32.80</span></div>
+          </div>
+
+          <div class="label">到账方式</div>
+          <div class="card" style="padding:2px 14px">
+            <div class="field">
+              <span class="k">收款账户</span>
+              <span class="v"><span class="ava sm" style="width:26px;height:26px;border-radius:8px;font-size:11px;background:linear-gradient(140deg,#8AD3AB,#4E9C74)">微</span>微信零钱 <span class="tag green">已实名</span></span>
+            </div>
+            <div class="field"><span class="k">预计到账</span><span class="v mini-t muted">审核通过后 1–3 个工作日</span></div>
+            <div class="field"><span class="k">实名信息</span><span class="v mini-t muted">王** · 已验证</span></div>
+          </div>
+
+          <div class="alert warn mt12"><svg class="i"><use href="#i-info"/></svg><span>提交后余额将先被冻结，审核失败会自动解冻；请勿重复提交。提现需完成实名，税费处理以平台规则为准。</span></div>
+
+          <div class="card mt12" style="padding:12px 14px">
+            <div class="between" style="padding:4px 0"><span class="tiny sub">提现金额</span><span class="num tiny" style="font-weight:600">¥32.80</span></div>
+            <div class="between" style="padding:4px 0"><span class="tiny sub">手续费</span><span class="num tiny" style="font-weight:600">¥0.00</span></div>
+            <div class="divider" style="margin:8px 0"></div>
+            <div class="between" style="padding:2px 0"><span class="tiny" style="font-weight:600">预计到账</span><span class="num" style="font-size:16px;font-weight:700;color:var(--orange-700)">¥32.80</span></div>
+          </div>
+
+          <div class="tiny muted center" style="padding:14px 10px;line-height:1.7">提现即视为同意《返利提现规则》<br>如遇订单退款，已提现部分可能产生冲正</div>
+        </div>
+        <div class="actionbar"><button class="btn primary block">确认提现 ¥32.80</button></div>
+      </div>
+    </figure>
+
+    <!-- 18 会员 -->
+    <figure class="screen-card">
+      <figcaption><b>18</b> 芽芽会员 · 权益与订阅<span>Membership</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>芽芽会员</h2><div class="nav-r"><button class="text-btn">权益说明</button></div></div>
+        <div class="body">
+          <div class="mcard">
+            <div class="row" style="justify-content:space-between;align-items:flex-start">
+              <div><div class="lab">YAYA MEMBER</div><div class="ttl">成长记录，更完整地保存</div></div>
+              <svg class="i" style="color:#E7C983"><use href="#i-trophy"/></svg>
+            </div>
+            <div class="member-perk mt12">
+              <div class="p"><svg class="i"><use href="#i-doc"/></svg>月度 PDF 报告</div>
+              <div class="p"><svg class="i"><use href="#i-camera"/></svg>相册 10GB</div>
+              <div class="p"><svg class="i"><use href="#i-bowl"/></svg>专属食谱集</div>
+            </div>
+            <div class="mini-t mt12" style="color:rgba(246,228,184,.62);position:relative;z-index:1">基础成长记录与安全信息永久免费，不被付费墙阻断</div>
+          </div>
+
+          <div class="label">选择套餐</div>
+          <div class="col" style="gap:9px">
+            <div class="plan">
+              <div><div class="nm">月卡</div><div class="mini-t muted mt4">连续包月，可随时取消</div></div>
+              <div class="p">¥12<small>/月</small></div>
+            </div>
+            <div class="plan on">
+              <span class="crown">推荐 · 省 34 元</span>
+              <div><div class="nm">年卡</div><div class="mini-t muted mt4">一次性支付，12 个月权益</div></div>
+              <div class="p">¥98<small>/年</small></div>
+            </div>
+            <div class="plan">
+              <div><div class="nm">季卡</div><div class="mini-t muted mt4">适合阶段性记录需求</div></div>
+              <div class="p">¥30<small>/季</small></div>
+            </div>
+          </div>
+
+          <div class="sec"><h3>会员权益</h3><span class="more">查看全部</span></div>
+          <div class="card" style="padding:2px 14px">
+            <div class="cell"><div class="ic"><svg class="i sm"><use href="#i-doc"/></svg></div><div class="grow"><div class="t">月度成长报告</div><div class="s">曲线对比、百分位变化、可导出 PDF</div></div><span class="tag gold">会员</span></div>
+            <div class="cell"><div class="ic"><svg class="i sm"><use href="#i-camera"/></svg></div><div class="grow"><div class="t">成长相册 10GB</div><div class="s">隐私 Bucket · 签名访问 · 可随时导出</div></div><span class="tag gold">会员</span></div>
+            <div class="cell"><div class="ic"><svg class="i sm"><use href="#i-bowl"/></svg></div><div class="grow"><div class="t">专属食谱集</div><div class="s">按月龄定制的周计划模板</div></div><span class="tag gold">会员</span></div>
+          </div>
+
+          <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>当前为展示方案：年卡一次性支付不自动续费。开通由服务端创建订单并校验支付回调，前端支付成功页不作为到账依据；退款规则与支付主体信息见《会员服务协议》。</span></div>
+          <div class="tiny muted center" style="padding:12px 0 4px">当前状态：会员 · 2027-03-18 到期</div>
+        </div>
+        <div class="actionbar"><button class="btn primary block">￥98 开通年卡</button></div>
+      </div>
+    </figure>
+
+    <!-- 19 宝宝档案 -->
+    <figure class="screen-card">
+      <figcaption><b>19</b> 宝宝档案 · 创建/编辑<span>Baby Profile</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>宝宝档案</h2><div class="nav-r"><button class="text-btn">保存</button></div></div>
+        <div class="body">
+          <div class="center" style="padding:6px 0 14px">
+            <div class="ava" style="width:64px;height:64px;border-radius:22px;font-size:24px;margin:0 auto">满</div>
+            <div class="tiny green mt8">更换头像</div>
+          </div>
+
+          <div class="field-block">
+            <div class="field"><span class="k">昵称<em>*</em></span><span class="v" style="flex:1;justify-content:flex-end"><input class="input" value="小满" style="max-width:150px"></span></div>
+            <div class="field"><span class="k">性别<em>*</em></span><div class="v" style="flex:1;justify-content:flex-end"><div class="seg" style="width:150px"><div class="s on">男宝</div><div class="s">女宝</div></div></div></div>
+            <div class="field"><span class="k">出生日期<em>*</em></span><span class="v picker">2026-03-18<svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+            <div class="field"><span class="k">出生孕周</span><span class="v picker">39 周 + 2 天<svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+          </div>
+          <div class="helper">早产儿将按标准规则提示是否使用校正月龄，并在百分位页标注校正方式。</div>
+
+          <div class="label">出生测量（选填）</div>
+          <div class="field-block">
+            <div class="field"><span class="k">出生身长</span><span class="v"><input class="input" value="50" style="max-width:70px"><span class="unit">cm</span></span></div>
+            <div class="field"><span class="k">出生体重</span><span class="v"><input class="input" value="3.35" style="max-width:70px"><span class="unit">kg</span></span></div>
+          </div>
+
+          <div class="label">父母身高（用于身高参考）</div>
+          <div class="field-block">
+            <div class="field"><span class="k">父亲身高</span><span class="v"><input class="input" value="178" style="max-width:70px"><span class="unit">cm</span></span></div>
+            <div class="field"><span class="k">母亲身高</span><span class="v"><input class="input" value="162" style="max-width:70px"><span class="unit">cm</span></span></div>
+          </div>
+          <div class="helper">仅用于遗传靶身高参考，可随时修改或清空。</div>
+
+          <div class="card mt12" style="padding:12px 14px;background:var(--green-50);box-shadow:none">
+            <label class="row" style="gap:8px;align-items:flex-start"><span class="check on" style="margin-top:1px"><svg class="i"><use href="#i-check"/></svg></span><span class="mini-t" style="line-height:1.65;color:var(--ink-2)">我是该宝宝的监护人，已阅读并同意<a class="green">《儿童个人信息处理规则》</a>，同意为成长记录目的处理上述信息。可随时查阅、更正、删除或撤回同意。</span></label>
+          </div>
+          <div class="disc mt12"><svg class="i"><use href="#i-shield"/></svg><span>默认不公开宝宝档案；不采集身份证件、精确位置与通讯录。协作者需由档案所有者按宝宝维度授权。</span></div>
+        </div>
+        <div class="actionbar"><button class="btn line" style="flex:1">取消</button><button class="btn primary" style="flex:1.6">保存档案</button></div>
+      </div>
+    </figure>
+
+    <!-- 20 家庭协作者 -->
+    <figure class="screen-card">
+      <figcaption><b>20</b> 家庭协作者 · 最小权限<span>Family Access</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>家庭协作者</h2><div class="nav-r"><button class="text-btn">邀请</button></div></div>
+        <div class="body">
+          <div class="card tint" style="padding:12px 14px;display:flex;gap:9px;align-items:flex-start">
+            <svg class="i sm" style="color:var(--green-700);margin-top:1px"><use href="#i-shield"/></svg>
+            <div><div class="tiny" style="font-weight:600;color:var(--green-700)">按宝宝授权，可随时撤销</div><div class="mini-t mt4" style="color:var(--ink-2);line-height:1.6">协作者仅能访问指定宝宝与指定权限；撤销后立即失效，接口每次请求都会校验归属。</div></div>
+          </div>
+
+          <div class="label">小满的成员</div>
+          <div class="card" style="padding:2px 14px">
+            <div class="cell">
+              <div class="ava sm" style="background:linear-gradient(140deg,#FFBC8B,#EF8443)">妈</div>
+              <div class="grow"><div class="t">小满妈妈（我）</div><div class="s">档案所有者 · 全部权限</div></div>
+              <span class="tag green">所有者</span>
+            </div>
+            <div class="cell">
+              <div class="ava sm" style="background:linear-gradient(140deg,#9EC5E8,#5D8FBF)">爸</div>
+              <div class="grow"><div class="t">小满爸爸</div><div class="s">成长记录编辑 · 辅食记录编辑</div></div>
+              <span class="tag grey">可编辑</span>
+            </div>
+            <div class="cell">
+              <div class="ava sm" style="background:linear-gradient(140deg,#C9B8E8,#9781C4)">奶</div>
+              <div class="grow"><div class="t">小满奶奶</div><div class="s">仅查看成长曲线与食谱</div></div>
+              <span class="tag grey">只读</span>
+            </div>
+          </div>
+
+          <div class="between" style="margin:16px 2px 8px"><span class="h3" style="font-size:14px">邀请家庭成员</span><span class="mini-t muted">有效期 7 天</span></div>
+          <div class="card" style="padding:14px">
+            <div class="between" style="gap:10px">
+              <div class="grow" style="background:#F8F5EC;border-radius:10px;padding:9px 11px;font-size:11px;color:var(--ink-2);line-height:1.5">邀请链接：https://yaya.app/i/8F3K2D<br><span class="muted">打开后需监护人确认身份</span></div>
+              <button class="btn sm ghost" style="flex:none">复制</button>
+            </div>
+            <div class="hr-soft"></div>
+            <div class="between" style="font-size:11.5px;color:var(--ink-2)"><span>邀请后默认权限</span><span class="tag grey">只读 · 可调整</span></div>
+            <div class="row mt10" style="gap:6px"><span class="chip">允许查看曲线</span><span class="chip">允许记录成长</span></div>
+          </div>
+
+          <div class="label">权限说明</div>
+          <div class="card" style="padding:12px 14px">
+            <ul class="note-list">
+              <li>协作者不能导出或分享宝宝照片、报告</li>
+              <li>家庭邀请可随时在列表内撤销，撤销立即生效</li>
+              <li>所有协作者操作记录在审计日志中，所有者可查看</li>
+            </ul>
+          </div>
+          <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>宝宝信息属于高敏感个人信息，默认不公开；分享成长报告需显式授权并设置有效期。</span></div>
+        </div>
+        <div class="actionbar"><button class="btn primary block"><svg class="i sm"><use href="#i-plus"/></svg>生成邀请链接</button></div>
+      </div>
+    </figure>
+
+    <!-- 21 设置 -->
+    <figure class="screen-card">
+      <figcaption><b>21</b> 设置 · 隐私与通知<span>Settings</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>设置</h2><div class="nav-r"></div></div>
+        <div class="body">
+          <div class="label">账号与安全</div>
+          <div class="card" style="padding:2px 14px">
+            <div class="field"><span class="k">微信绑定</span><span class="v tiny muted">已绑定<svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+            <div class="field"><span class="k">手机号</span><span class="v tiny muted">未绑定<svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+            <div class="field"><span class="k">登录设备</span><span class="v tiny muted">1 台<svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+          </div>
+
+          <div class="label">通知提醒</div>
+          <div class="card" style="padding:2px 14px">
+            <div class="field"><span class="k">成长记录提醒</span><span class="v"><span class="switch on"></span></span></div>
+            <div class="field"><span class="k">返利状态变更</span><span class="v"><span class="switch on"></span></span></div>
+            <div class="field"><span class="k">内容与活动推送</span><span class="v"><span class="switch"></span></span></div>
+          </div>
+
+          <div class="label">隐私与授权</div>
+          <div class="card" style="padding:2px 14px">
+            <div class="cell"><div class="ic"><svg class="i sm"><use href="#i-shield"/></svg></div><div class="grow"><div class="t">儿童个人信息处理规则</div><div class="s">监护人同意记录 · 2026-03-20</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            <div class="cell"><div class="ic"><svg class="i sm"><use href="#i-lock"/></svg></div><div class="grow"><div class="t">授权管理</div><div class="s">查看与撤回已授权项</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            <div class="cell"><div class="ic"><svg class="i sm"><use href="#i-doc"/></svg></div><div class="grow"><div class="t">导出我的数据</div><div class="s">成长记录 · 照片 · 返利流水</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            <div class="cell"><div class="ic" style="background:var(--red-100);color:var(--red)"><svg class="i sm"><use href="#i-close"/></svg></div><div class="grow"><div class="t" style="color:var(--red)">注销账号</div><div class="s">注销后删除个人信息，资金需先结清</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+          </div>
+
+          <div class="label">关于</div>
+          <div class="card" style="padding:2px 14px">
+            <div class="field"><span class="k">用户协议</span><span class="v"><svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+            <div class="field"><span class="k">隐私政策</span><span class="v"><svg class="i sm chev"><use href="#i-chev"/></svg></span></div>
+            <div class="field"><span class="k">版本</span><span class="v tiny muted">v1.0.0</span></div>
+          </div>
+
+          <button class="btn line block mt16" style="color:var(--red);border-color:#F1D3CD">退出登录</button>
+          <div class="tiny muted center" style="padding:14px 0 4px;line-height:1.7">芽芽成长提供育儿信息管理服务<br>不提供诊断、治疗或身高保证</div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 22 收藏与浏览 -->
+    <figure class="screen-card">
+      <figcaption><b>22</b> 收藏与浏览记录<span>Favorites</span></figcaption>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span class="sb-icons"><svg class="mini" viewBox="0 0 20 12"><path d="M1 9h2v2H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/></svg><svg class="mini" viewBox="0 0 16 12"><path d="M8 10.5 5.2 7.7a4 4 0 0 1 5.6 0zM8 4.6a7 7 0 0 0-6 3.1l1.3 1.3A5.2 5.2 0 0 1 8 6.6a5.2 5.2 0 0 1 4.7 2.4l1.3-1.3a7 7 0 0 0-6-3.1z"/></svg><svg class="mini" viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="21" y="4" width="2" height="4" rx="1"/><rect x="3" y="3" width="14" height="6" rx="1.5"/></svg></span></div>
+        <div class="nav"><div class="nav-l"><button class="icbtn"><svg class="i"><use href="#i-back"/></svg></button></div><h2>我的收藏</h2><div class="nav-r"><button class="icbtn"><svg class="i"><use href="#i-search"/></svg></button></div></div>
+        <div class="body">
+          <div class="fav-tabs"><span class="on">全部 8</span><span>食谱 4</span><span>文章 2</span><span>商品 2</span></div>
+
+          <div class="recipe" style="margin-bottom:9px">
+            <div class="thumb t1"><svg class="i"><use href="#i-bowl"/></svg></div>
+            <div class="grow">
+              <div class="recipe-title">南瓜牛肉小米粥</div>
+              <div class="recipe-meta"><span class="tag green">8–10 月龄</span><span class="tag grey">泥糊</span></div>
+              <div class="recipe-foot"><svg class="i xs"><use href="#i-heart"/></svg>收藏于 11-20 · 已加入计划</div>
+            </div>
+            <button class="icbtn"><svg class="i sm" style="color:var(--orange-500);fill:currentColor"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="recipe" style="margin-bottom:9px">
+            <div class="thumb t2"><svg class="i"><use href="#i-leaf"/></svg></div>
+            <div class="grow">
+              <div class="recipe-title">西兰花鸡肉碎碎面</div>
+              <div class="recipe-meta"><span class="tag green">8–10 月龄</span><span class="tag orange">含小麦</span></div>
+              <div class="recipe-foot"><svg class="i xs"><use href="#i-heart"/></svg>收藏于 11-18</div>
+            </div>
+            <button class="icbtn"><svg class="i sm" style="color:var(--orange-500);fill:currentColor"><use href="#i-heart"/></svg></button>
+          </div>
+          <div class="card" style="padding:12px 14px;margin-bottom:9px">
+            <div class="row" style="gap:6px"><span class="tag blue">文章</span><span class="mini-t muted">育儿知识 · 12 分钟阅读</span></div>
+            <div class="h3 clamp2 mt6" style="font-size:13.5px;line-height:1.45">8 月龄辅食添加：质地进阶与过敏原观察的 6 个要点</div>
+            <div class="tiny muted mt6">收藏于 11-12 · 审核：营养师 李**</div>
+          </div>
+          <div class="pcard">
+            <div class="thumb t4"><svg class="i"><use href="#i-bag"/></svg></div>
+            <div class="grow">
+              <div class="nm clamp2">婴儿恒温调奶器 智能保温 1.2L</div>
+              <div class="price" style="margin-top:3px"><span class="now"><small>¥</small>129</span><span class="coupon">券 ¥30</span></div>
+              <div class="ft"><span class="pf tao">淘宝</span><span class="rebate">预估返 ¥6.45</span></div>
+            </div>
+          </div>
+
+          <div class="sec"><h3>浏览记录</h3><span class="more">清空</span></div>
+          <div class="card" style="padding:2px 14px">
+            <div class="cell" style="padding:11px 0"><div class="thumb t3" style="width:38px;height:38px;border-radius:9px"><svg class="i" style="width:17px;height:17px"><use href="#i-bowl"/></svg></div><div class="grow"><div class="t" style="font-size:13px">香甜南瓜蒸糕</div><div class="s">今天 08:42</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            <div class="cell" style="padding:11px 0"><div class="thumb t6" style="width:38px;height:38px;border-radius:9px"><svg class="i" style="width:17px;height:17px"><use href="#i-doc"/></svg></div><div class="grow"><div class="t" style="font-size:13px">WHO 生长标准说明</div><div class="s">昨天 21:10</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+            <div class="cell" style="padding:11px 0"><div class="thumb t5" style="width:38px;height:38px;border-radius:9px"><svg class="i" style="width:17px;height:17px"><use href="#i-bag"/></svg></div><div class="grow"><div class="t" style="font-size:13px">婴儿手口湿巾 80 抽</div><div class="s">11-23 19:02</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="disc mt12"><svg class="i"><use href="#i-info"/></svg><span>浏览记录仅本人可见，可在设置中关闭记录或清除历史。</span></div>
+        </div>
+      </div>
+    </figure>
+
+
+
+  </main>
+  <footer class="page-foot">
+    <span>芽芽成长 · UI 设计交付 V1.0 · 2026-11-25</span>
+    <span>设计基线：产品技术方案 V1.0 第 3 章 / 第 4 章 / 第 9 章</span>
+  </footer>
+</div>
+</body>
+</html>

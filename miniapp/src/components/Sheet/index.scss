@@ -1,0 +1,23 @@
+@use '../../styles/tokens' as *;
+
+.sheet-root {
+  position: relative;
+}
+
+.sheet {
+  animation: sheet-up .22s ease-out;
+}
+
+.sheet-body {
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+.sheet-foot {
+  padding-top: 14px;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(36px); opacity: .6; }
+  to { transform: translateY(0); opacity: 1; }
+}

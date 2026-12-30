@@ -1,0 +1,233 @@
+@use '../../styles/tokens' as *;
+
+.login-tip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: $green-50;
+  border: 1px solid rgba(171, 213, 130, .35);
+  margin-bottom: 10px;
+}
+
+/* 首页 Hero：头像 + 宝宝信息 + 三项指标 + 身高趋势 */
+.hero {
+  position: relative;
+  border-radius: $r-lg;
+  padding: 15px 16px 12px;
+  background: linear-gradient(140deg, #EAF7EF 0%, #F7FCF4 52%, #FFF7EC 100%);
+  overflow: hidden;
+  box-shadow: $sh-1;
+}
+
+.hero .orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero .orb-a {
+  right: -30px;
+  top: -42px;
+  width: 132px;
+  height: 132px;
+  background: rgba(134, 207, 168, .20);
+}
+
+.hero .orb-b {
+  right: 34px;
+  bottom: -46px;
+  width: 90px;
+  height: 90px;
+  background: rgba(255, 159, 98, .13);
+}
+
+.hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.hero-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 19px;
+  font-weight: 700;
+  color: $ink;
+  letter-spacing: .01em;
+}
+
+.hero-sub {
+  margin-top: 3px;
+  font-size: 11px;
+  color: $ink-2;
+  opacity: .8;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .8);
+  border: 1px solid rgba(95, 185, 138, .30);
+  color: $green-700;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.switch-baby {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(95, 185, 138, .24);
+  color: $green-700;
+  font-size: 10.5px;
+  flex: none;
+}
+
+.hero-metrics {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.hero-metrics .m {
+  flex: 1;
+  padding: 8px 9px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .74);
+}
+
+.hero-metrics .v {
+  font-size: 17px;
+  font-weight: 700;
+  color: $ink;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  @include num;
+}
+
+.hero-metrics .v .u {
+  margin-left: 1px;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: $ink-3;
+}
+
+.hero-metrics .k {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1px;
+  font-size: 10.5px;
+  color: $ink-3;
+}
+
+.mini-chart {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  padding: 7px 6px 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.mini-chart .line-chart {
+  margin-top: 1px;
+}
+
+.chart-foot {
+  padding: 0 4px 2px;
+  font-size: 9.5px;
+  color: $ink-3;
+}
+
+.mini-empty {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 食谱卡右侧箭头 */
+.recipe-arrow {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+/* 月度成长报告 banner */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 15px 16px;
+  border-radius: $r-md;
+  background: linear-gradient(120deg, #2F6B4F, #3D8560 55%, #5FB98A);
+  color: #fff;
+}
+
+.banner-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.banner-orb.bg {
+  right: -18px;
+  bottom: -32px;
+  width: 118px;
+  height: 118px;
+  background: rgba(255, 255, 255, .10);
+}
+
+.banner-orb.bg2 {
+  right: 56px;
+  top: -30px;
+  width: 74px;
+  height: 74px;
+  background: rgba(255, 255, 255, .07);
+}
+
+.banner-txt {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.banner-title {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.banner-sub {
+  margin-top: 3px;
+  font-size: 10.5px;
+  opacity: .82;
+}
+
+.banner-btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: 30px;
+  background: rgba(255, 255, 255, .94);
+  color: $green-700;
+  box-shadow: none;
+  font-size: 12px;
+}

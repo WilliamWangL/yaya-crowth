@@ -1,0 +1,23 @@
+{
+  "name": "yaya-growth-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "芽芽成长 · 手机 Web 端（Nuxt SSR，SEO / AI GEO 友好）",
+  "scripts": {
+    "dev": "nuxt dev --port 3100",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
+    "preview": "nuxt preview",
+    "generate": "nuxt generate",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "3.21.11",
+    "vue": "^3.5.22",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "sass": "^1.77.8",
+    "typescript": "^5.5.4"
+  }
+}

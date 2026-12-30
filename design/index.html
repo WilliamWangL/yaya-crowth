@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芽芽成长 · 设计规范 V1.0</title>
+<link rel="stylesheet" href="./tokens.css">
+<style>
+body{font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 32px 96px}
+.hero{background:linear-gradient(140deg,#EAF7EF 0%,#FBF8EF 52%,#FFF3E7 100%);border-radius:26px;padding:34px 36px;position:relative;overflow:hidden;border:1px solid #EDE7D9}
+.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(134,207,168,.22)}
+.hero::before{content:"";position:absolute;right:90px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:rgba(255,159,98,.14)}
+.hero .tagline{font-size:11.5px;letter-spacing:.18em;color:var(--green-600);font-weight:600}
+.hero h2{font-size:30px;line-height:1.35;margin:10px 0 0;letter-spacing:-.01em;position:relative;z-index:1}
+.hero p{font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:12px;max-width:640px;position:relative;z-index:1}
+.hero .meta{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:1}
+.hero .meta span{background:rgba(255,255,255,.72);border:1px solid rgba(227,219,203,.8);border-radius:999px;padding:5px 12px;font-size:11px;color:var(--ink-2)}
+.section{margin-top:44px}
+.section-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line-2);padding-bottom:12px;margin-bottom:20px}
+.section-h h3{font-size:18px;font-weight:650;letter-spacing:.01em}
+.section-h .no{font-size:11px;color:var(--ink-4);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.section-h p{font-size:11.5px;color:var(--ink-3);margin-top:5px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pr{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--sh-1);border:1px solid #F4EFE4}
+.pr .ic{width:38px;height:38px;border-radius:12px;background:var(--green-100);color:var(--green-700);display:grid;place-items:center;margin-bottom:12px}
+.pr .ic.warm{background:var(--orange-100);color:var(--orange-700)}
+.pr .ic.blue{background:var(--blue-100);color:var(--blue)}
+.pr h4{font-size:14px;font-weight:650}
+.pr p{font-size:11.5px;color:var(--ink-3);line-height:1.75;margin-top:6px}
+
+.sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sw{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--sh-1);border:1px solid #F2EDE2}
+.sw .chip-c{height:86px;display:flex;align-items:flex-end;padding:9px 11px;font-size:10.5px;letter-spacing:.06em}
+.sw .info{padding:10px 12px 12px}
+.sw .info b{font-size:12px;font-weight:600;display:block}
+.sw .info span{font-size:10.5px;color:var(--ink-3);display:block;margin-top:2px;line-height:1.45}
+.sw .info code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--ink-2)}
+
+.type-row{display:flex;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.type-row:last-child{border-bottom:0}
+.type-row .sample{flex:1;min-width:0}
+.type-row .spec{width:220px;flex:none;font-size:11px;color:var(--ink-3);text-align:right;line-height:1.6}
+.demo{font-variant-numeric:tabular-nums}
+
+.tokens-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tk{background:#fff;border:1px solid #F2EDE2;border-radius:14px;padding:14px;box-shadow:var(--sh-1)}
+.tk .lab{font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+.tk .box{height:52px;border-radius:10px;background:var(--green-100);margin-top:9px;display:grid;place-items:center;font-size:10.5px;color:var(--green-700)}
+.tk .box.sh{background:#fff;box-shadow:var(--sh-2);color:var(--ink-3)}
+.tk .box.r{border-radius:20px;background:#FBF5EA;border:1.5px dashed var(--line-2);color:var(--ink-3)}
+.tk .box.sp{background:repeating-linear-gradient(90deg,#E6F5EC 0 8px,#FBF5EA 8px 16px);color:var(--ink-2)}
+
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.comp{background:#fff;border:1px solid #F2EDE2;border-radius:16px;padding:16px 18px;box-shadow:var(--sh-1)}
+.comp .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.comp .ch b{font-size:12.5px;font-weight:650}
+.comp .ch span{font-size:10.5px;color:var(--ink-4);letter-spacing:.06em}
+.comp .stage{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.comp .stage.col{flex-direction:column;align-items:stretch}
+.comp .note{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+
+.list-pages{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pg-card{background:#fff;border:1px solid #F2EDE2;border-radius:16px;padding:18px;box-shadow:var(--sh-1)}
+.pg-card h4{font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
+.pg-card h4 a{font-size:11px;color:var(--green-700);font-weight:500}
+.pg-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.pg-list li{font-size:11.5px;color:var(--ink-2);padding:5px 0;display:flex;gap:7px;border-bottom:1px dashed #F5F1E8}
+.pg-list li b{font-size:10px;color:var(--ink-4);font-variant-numeric:tabular-nums;width:16px;flex:none;padding-top:1px}
+.pg-list li.wide{grid-column:1 / -1}
+
+table.dec{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--sh-1);border:1px solid #F2EDE2}
+table.dec th{font-size:10.5px;color:var(--ink-3);font-weight:500;text-align:left;padding:11px 14px;background:#FBF8F1;border-bottom:1px solid #F2EDE2;letter-spacing:.04em}
+table.dec td{font-size:11.5px;padding:12px 14px;border-bottom:1px solid #F5F1E8;line-height:1.7;color:var(--ink-2);vertical-align:top}
+table.dec tr:last-child td{border-bottom:0}
+table.dec td b{color:var(--ink);font-weight:600}
+
+.review{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.rv{background:linear-gradient(135deg,#FFF8EC,#FFFDF8);border:1px solid #F2E6CE;border-radius:18px;padding:20px}
+.rv h4{font-size:14px;font-weight:650}
+.rv ol{margin:12px 0 0;padding-left:18px;font-size:11.5px;color:var(--ink-2);line-height:1.9}
+.rv .btn-row{margin-top:16px}
+.rv-link{background:#fff;border:1px solid #F2EDE2;border-radius:16px;padding:18px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:10px}
+.rv-link a{display:flex;align-items:center;gap:9px;font-size:12.5px;padding:11px 12px;border-radius:11px;background:#FBF8F1;color:var(--ink-2)}
+.rv-link a b{margin-left:auto;font-size:10.5px;color:var(--ink-4);font-weight:400}
+.rv-link a .ic{width:30px;height:30px;border-radius:9px;background:var(--green-100);color:var(--green-700);display:grid;place-items:center;flex:none}
+@media (max-width:980px){
+  .sw-grid{grid-template-columns:repeat(2,1fr)}
+  .tokens-row,.principles,.comp-grid,.list-pages,.review{grid-template-columns:1fr}
+  .type-row{flex-direction:column;gap:6px}
+  .type-row .spec{width:auto;text-align:left}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i2-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 4-13 10a5 5 0 0 0 5 5c6 0 8-6 8-15z"/><path d="M7 19c1.5-4 4-7 8-9"/></symbol>
+<symbol id="i2-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v5.4c0 4.4-2.9 7.7-7 9.1-4.1-1.4-7-4.7-7-9.1V6.1z"/><path d="M9 12.1l2 2 4-4.2"/></symbol>
+<symbol id="i2-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="i2-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2M12 7.9h.01"/></symbol>
+<symbol id="i2-doc" viewBox="0 0 24 24"><path d="M6 3.6h8l4 4v12.8H6z"/><path d="M14 3.6v4h4M9 13h6M9 16.4h4"/></symbol>
+<symbol id="i2-bag" viewBox="0 0 24 24"><path d="M5.2 8h13.6l-1 12.3a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="i2-bowl" viewBox="0 0 24 24"><path d="M3.6 11h16.8a8.4 8.4 0 0 1-8.4 8.4A8.4 8.4 0 0 1 3.6 11Z"/><path d="M8.4 7.6c0-1.3 1.1-1.7 1.1-3"/></symbol>
+<symbol id="i2-chev" viewBox="0 0 24 24"><path d="M9.5 5.5 17 12l-7.5 6.5"/></symbol>
+<symbol id="i2-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.7-7.6-9.7A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 7.6 3.6c0 5-7.6 9.7-7.6 9.7z"/></symbol>
+<symbol id="i2-check" viewBox="0 0 24 24"><path d="M5 12.4l4.6 4.6L19 7.4"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header class="page-head">
+    <div class="brand">
+      <div class="logo">芽</div>
+      <div>
+        <h1>芽芽成长 · 设计规范</h1>
+        <p>UI 设计交付 V1.0 · 2026-11-25 · 对应产品技术方案 V1.0</p>
+      </div>
+    </div>
+    <nav class="page-nav">
+      <a href="./index.html" class="on">设计规范</a>
+      <a href="./miniapp.html">小程序</a>
+      <a href="./admin.html">运营后台</a>
+    </nav>
+  </header>
+  <div class="crumb">本页为设计基线：色彩、文字、间距、组件与关键合规表达方式。开发阶段将直接映射为 Taro + TDesign 的主题变量。</div>
+
+  <section class="hero" style="margin-top:26px">
+    <div class="tagline">WARM · TRUSTWORTHY · LIGHT</div>
+    <h2>把成长数据讲清楚，<br>把商业信息说明白。</h2>
+    <p>视觉以奶油白为底、浅绿为主色、暖橙做行动与权益点缀。信息层级遵循「先结论、后依据、再说明」：百分位先给位置，再给标准版本与适用限制；返利先给金额，再明确是否为可提现余额。</p>
+    <div class="meta"><span>奶油白 #FFFBF5</span><span>浅绿 #5FB98A</span><span>暖橙 #EE8A4B</span><span>微信小程序 375 × 812</span><span>后台 1240 × 768</span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>设计原则</h3><p>从 PRD 的「可信度」目标推导出的三条硬约束</p></div>
+      <div class="no">01 / PRINCIPLES</div>
+    </div>
+    <div class="principles">
+      <div class="pr">
+        <div class="ic"><svg class="i"><use href="#i2-shield"/></svg></div>
+        <h4>合规信息前置</h4>
+        <p>标准版本、测量方式、免责声明、推广披露不折叠、不藏进二级页；返利金额必须带状态前缀，避免「可提现」误读。</p>
+      </div>
+      <div class="pr">
+        <div class="ic warm"><svg class="i"><use href="#i2-leaf"/></svg></div>
+        <h4>温柔但有边界</h4>
+        <p>圆角、奶油底色与低饱和插画降低医疗感；但异常、过敏、资金风险一律使用明确的警示色与行动指引。</p>
+      </div>
+      <div class="pr">
+        <div class="ic blue"><svg class="i"><use href="#i2-grid"/></svg></div>
+        <h4>数据可追溯</h4>
+        <p>每屏图表都标注标准代码、版本、适用年龄与更新时间；历史记录保留当时口径，不用新版本覆盖旧结论。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>色彩系统</h3><p>主色只用于关键行动与正向状态，橙色只出现在价格、返利与需要提醒的位置</p></div>
+      <div class="no">02 / COLOR</div>
+    </div>
+    <div class="sw-grid">
+      <div class="sw"><div class="chip-c" style="background:#FFFBF5;color:#969A90;border-bottom:1px solid #F0EADD">页面底色</div><div class="info"><b>奶油白 Cream</b><code>#FFFBF5</code><span>所有页面基础底色</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#286448;color:rgba(255,255,255,.85)">主色</div><div class="info"><b>深绿 Green 700</b><code>#286448</code><span>主按钮、激活态、关键数字</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#5FB98A;color:#fff">辅助色</div><div class="info"><b>浅绿 Green 500</b><code>#5FB98A</code><span>图标、进度、曲线 P50</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#E6F5EC;color:#286448">浅底</div><div class="info"><b>绿浅底 Green 100</b><code>#E6F5EC</code><span>标签底、选中底、提示卡</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#EE8A4B;color:#fff">行动色</div><div class="info"><b>暖橙 Orange 600</b><code>#EE8A4B</code><span>价格、返利、重点 CTA</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#FFF1E6;color:#C4611F">提醒底</div><div class="info"><b>橙浅底 Orange 100</b><code>#FFF1E6</code><span>预估返利、优惠券底</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#22231F;color:rgba(255,255,255,.8)">正文</div><div class="info"><b>墨黑 Ink</b><code>#22231F</code><span>标题与主要数值</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#EFE9DD;color:#5A5E55">分隔</div><div class="info"><b>米灰 Line</b><code>#EFE9DD</code><span>分割线、卡片描边</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#D9564A;color:#fff">危险</div><div class="info"><b>警示红 Red</b><code>#D9564A</code><span>过敏、冲正、删除</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#C08A2E;color:#fff">提醒</div><div class="info"><b>金棕 Gold</b><code>#C08A2E</code><span>会员、待确认、需补充</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#4B7BEC;color:#fff">信息</div><div class="info"><b>信息蓝 Blue</b><code>#4B7BEC</code><span>后台审核中、链接</span></div></div>
+      <div class="sw"><div class="chip-c" style="background:#969A90;color:#fff">弱化</div><div class="info"><b>次级文字</b><code>#969A90</code><span>说明、时间、占位</span></div></div>
+    </div>
+    <div class="alert warn" style="margin-top:14px"><svg class="i"><use href="#i2-info"/></svg><span>返利相关颜色固定：预估用橙（#FF9F62 / #FFF1E6），已结算用绿，失效与冲正用红或灰并加删除线。不得用绿色表示「预估」，避免误读为已到账。</span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>文字与数字</h3><p>中文使用系统无衬线；所有数值启用 tabular-nums，保证曲线与列表对齐</p></div>
+      <div class="no">03 / TYPE</div>
+    </div>
+    <div>
+      <div class="type-row"><div class="sample" style="font-size:30px;font-weight:700;letter-spacing:-.02em">72.5 cm</div><div class="spec">展示数字 30 / 700<br>用于资产余额、百分位大数</div></div>
+      <div class="type-row"><div class="sample" style="font-size:21px;font-weight:700">小满的成长曲线</div><div class="spec">页面主标题 21 / 700<br>字距 -1%</div></div>
+      <div class="type-row"><div class="sample" style="font-size:17px;font-weight:600">今日辅食 · 南瓜牛肉小米粥</div><div class="spec">区块标题 17 / 600</div></div>
+      <div class="type-row"><div class="sample" style="font-size:14px;line-height:1.6;color:#5A5E55">身高 71.2 cm，处于同月龄男童 P52，中位附近。</div><div class="spec">正文 14 / 400 · 行高 1.55<br>单行不超过 22 字</div></div>
+      <div class="type-row"><div class="sample" style="font-size:11.5px;color:#969A90">标准：WHO 2006 男童 · v1.0 · 2026-09 导入</div><div class="spec">说明 11.5 / 400<br>仅用于依据与免责声明</div></div>
+      <div class="type-row"><div class="sample" style="font-size:10.5px;color:#969A90">含推广链接，购买后可能产生佣金</div><div class="spec">最小 10.5 / 400<br>不得再小，确保可读</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>间距 · 圆角 · 阴影</h3><p>4pt 栅格；卡片圆角 16–20，弹层 24；阴影只用暖灰，不用纯黑</p></div>
+      <div class="no">04 / TOKENS</div>
+    </div>
+    <div class="tokens-row">
+      <div class="tk"><div class="lab">间距阶梯</div><div class="box sp">4 / 8 / 12 / 16 / 20 / 24</div><div class="note" style="font-size:10.5px;color:var(--ink-3);margin-top:8px;line-height:1.6">页面左右边距 16，卡片内边距 16，模块间距 20</div></div>
+      <div class="tk"><div class="lab">圆角</div><div class="box r">8 / 12 / 16 / 20 / 26</div><div class="note" style="font-size:10.5px;color:var(--ink-3);margin-top:8px;line-height:1.6">按钮 14，卡片 16，宝宝卡 20，底部弹层 24</div></div>
+      <div class="tk"><div class="lab">阴影</div><div class="box sh">0 2 10 rgba(72,62,42,.05)</div><div class="note" style="font-size:10.5px;color:var(--ink-3);margin-top:8px;line-height:1.6">悬浮卡 2 级，浮层 3 级；不用纯黑投影</div></div>
+      <div class="tk"><div class="lab">笔画</div><div class="box" style="background:#fff;border:1px dashed var(--line-2);color:var(--ink-3)">1.5px 线性图标</div><div class="note" style="font-size:10.5px;color:var(--ink-3);margin-top:8px;line-height:1.6">24 栅格，圆头端点；填充仅用于选中与播放</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>组件示例</h3><p>与 TDesign 主题变量一一对应，开发可直接复用</p></div>
+      <div class="no">05 / COMPONENTS</div>
+    </div>
+    <div class="comp-grid">
+      <div class="comp">
+        <div class="ch"><b>按钮</b><span>BUTTON</span></div>
+        <div class="stage">
+          <button class="btn primary">保存记录</button>
+          <button class="btn warm">去购买</button>
+          <button class="btn ghost">加入计划</button>
+          <button class="btn line">取消</button>
+          <button class="btn plain">稍后</button>
+        </div>
+        <div class="stage mt12"><button class="btn primary sm">小号主按钮</button><button class="btn disabled">不可用</button><span class="tag green">已过审</span><span class="tag orange">待确认</span><span class="tag grey">已失效</span></div>
+        <div class="note">主按钮高 46，次要 34；一屏最多一个主按钮。禁用态不做半透明，避免与加载混淆。</div>
+      </div>
+      <div class="comp">
+        <div class="ch"><b>选择与筛选</b><span>FILTER</span></div>
+        <div class="stage"><span class="chip on">8–10 月</span><span class="chip">6–8 月</span><span class="chip warm">手指食物</span><span class="chip soft">已排除过敏原</span></div>
+        <div class="stage mt12"><div class="seg" style="width:100%"><div class="s on">身高</div><div class="s">体重</div><div class="s">头围</div></div></div>
+        <div class="stage mt12"><span class="check on"><svg class="i" style="width:12px;height:12px"><use href="#i2-check"/></svg></span><span class="tiny sub">我已阅读并同意《儿童个人信息处理规则》</span></div>
+        <div class="note">筛选项横向滚动不做换行；选中态用深绿实底，多选清单用浅绿底。</div>
+      </div>
+      <div class="comp">
+        <div class="ch"><b>卡片与列表</b><span>CARD / CELL</span></div>
+        <div class="card" style="box-shadow:none;border:1px solid var(--line);padding:10px 12px">
+          <div class="cell" style="padding:8px 0">
+            <div class="ic"><svg class="i sm"><use href="#i2-bowl"/></svg></div>
+            <div class="grow"><div class="t">南瓜牛肉小米粥</div><div class="s">20 分钟 · 泥糊 · 已过审</div></div>
+            <div class="end"><span class="tag green">8–10 月</span><svg class="i sm chev"><use href="#i2-chev"/></svg></div>
+          </div>
+        </div>
+        <div class="recipe mt12" style="box-shadow:none;border:1px solid var(--line)">
+          <div class="thumb t1"><span class="badge">补铁</span><svg class="i"><use href="#i2-bowl"/></svg></div>
+          <div class="grow"><div class="recipe-title">南瓜牛肉小米粥</div><div class="recipe-meta"><span class="tag green">泥糊</span><span class="tag orange">新食材</span></div><div class="recipe-foot"><svg class="i xs"><use href="#i2-info"/></svg>过敏原已审核</div></div>
+        </div>
+        <div class="note">列表单元左侧图标底 34×34；右侧箭头统一 16；卡片间距 10–12。</div>
+      </div>
+      <div class="comp">
+        <div class="ch"><b>资金与状态</b><span>MONEY</span></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag gold">预估 · 不可提现</span><span class="tag green">已结算</span><span class="tag orange">待确认</span><span class="tag red">已冲正</span><span class="tag grey">已失效</span></div>
+        <div class="mt12" style="background:linear-gradient(120deg,#FFF7EA,#FFFDF7);border-radius:12px;padding:11px 13px">
+          <div class="between"><span class="mini-t" style="color:#A9671B">预估返利</span><span style="font-size:19px;font-weight:700;color:#A9671B">¥6.45</span></div>
+          <div class="mini-t mt4" style="color:var(--ink-3)">按有效佣金 5% 估算，以联盟结算为准</div>
+        </div>
+        <div class="note">金额只保留两位小数；正负号必须显式；状态色与文案同时出现，不单靠颜色传达。</div>
+      </div>
+      <div class="comp">
+        <div class="ch"><b>图表</b><span>CHART</span></div>
+        <svg class="chart-svg" viewBox="0 0 303 120">
+          <line x1="24" y1="24" x2="300" y2="24" class="gline"/><line x1="24" y1="56" x2="300" y2="56" class="gline"/><line x1="24" y1="88" x2="300" y2="88" class="gline"/>
+          <path d="M24 92C70 78 110 66 150 54 196 40 246 30 300 22V46C246 54 196 66 150 80 110 92 70 102 24 108Z" class="gband"/>
+          <path d="M24 100C70 88 110 76 150 64 196 52 246 42 300 36" class="gmid"/>
+          <path d="M24 98 78 92 132 82 188 72 242 66 286 60" class="guser"/>
+          <circle cx="286" cy="60" r="4" class="gpt" style="stroke-width:2.4"/>
+        </svg>
+        <div class="chart-legend"><span class="lg"><i></i>P50</span><span class="lg"><i class="dash"></i>P3–P97</span><span class="lg"><i class="dot"></i>记录点</span></div>
+        <div class="note">区间带用 12% 透明绿；用户折线 2.2px 暖橙；网格线 1px 米灰；不画 3D 与渐变面积。</div>
+      </div>
+      <div class="comp">
+        <div class="ch"><b>警示与免责</b><span>ALERT</span></div>
+        <div class="alert warn"><svg class="i"><use href="#i2-info"/></svg><span>参考性质：不保证成年身高，不用于诊断。</span></div>
+        <div class="alert danger mt8"><svg class="i"><use href="#i2-info"/></svg><span>如出现皮疹、呼吸异常，请立即就医。</span></div>
+        <div class="disc mt8"><svg class="i"><use href="#i2-shield"/></svg><span>宝宝信息属于高敏感个人信息，默认不公开。</span></div>
+        <div class="note">提示卡不写长段落；必须给出「下一步做什么」，不能只写「注意」。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>页面清单</h3><p>小程序 23 屏 + 后台 6 屏，均已出图</p></div>
+      <div class="no">06 / SCREENS</div>
+    </div>
+    <div class="list-pages">
+      <div class="pg-card">
+        <h4>微信小程序 · 23 屏 <a href="./miniapp.html">查看全部 →</a></h4>
+        <ul class="pg-list">
+          <li><b>00</b>登录授权</li>
+          <li><b>01</b>首页空态</li>
+          <li><b>02</b>首页已建</li>
+          <li><b>03</b>成长主页</li>
+          <li><b>04</b>成长录入</li>
+          <li><b>05</b>记录历史</li>
+          <li><b>06</b>百分位详情</li>
+          <li><b>07</b>身高参考</li>
+          <li><b>08</b>食谱列表</li>
+          <li><b>09</b>辅食计划</li>
+          <li><b>10</b>食谱详情</li>
+          <li><b>11</b>辅食日记</li>
+          <li><b>12</b>好物列表</li>
+          <li><b>13</b>商品详情</li>
+          <li><b>14</b>跳转确认</li>
+          <li><b>15</b>我的</li>
+          <li><b>16</b>返利中心</li>
+          <li><b>17</b>提现</li>
+          <li><b>18</b>会员</li>
+          <li><b>19</b>宝宝档案</li>
+          <li><b>20</b>家庭协作</li>
+          <li><b>21</b>设置</li>
+          <li><b>22</b>收藏与浏览</li>
+        </ul>
+        <div class="note" style="font-size:10.5px;color:var(--ink-3);margin-top:12px;line-height:1.7">覆盖 5 个 Tab 与全部核心流程；成长报告的 PDF 预览为会员权益延伸，沿用同一版式，未单独出图。</div>
+      </div>
+      <div class="pg-card">
+        <h4>运营后台 · 6 屏 <a href="./admin.html">查看全部 →</a></h4>
+        <ul class="pg-list">
+          <li class="wide"><b>A1</b>工作台 · 数据概览</li>
+          <li class="wide"><b>A2</b>内容运营 · 食谱审核（含审核要点与轨迹）</li>
+          <li class="wide"><b>A3</b>商品运营 · 商品与推广位</li>
+          <li class="wide"><b>A4</b>联盟订单 · 归因与返利台账</li>
+          <li class="wide"><b>A5</b>财务 · 提现审核与双人复核</li>
+          <li class="wide"><b>A6</b>系统 · 生长标准版本管理</li>
+        </ul>
+        <div class="note" style="font-size:10.5px;color:var(--ink-3);margin-top:12px;line-height:1.7">后台采用 RBAC 菜单可见性控制：内容运营看不到财务菜单，财务看不到内容编辑入口；高风险操作统一二次确认。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>关键设计决策</h3><p>这些是评审时最需要确认的口径，不是纯视觉选择</p></div>
+      <div class="no">07 / DECISIONS</div>
+    </div>
+    <table class="dec">
+      <thead><tr><th style="width:150px">议题</th><th>设计处理</th><th style="width:34%">依据</th></tr></thead>
+      <tbody>
+        <tr><td><b>返利金额口径</b></td><td>首页与详情只显示「预估返利」并带橙色状态；返利中心分预估 / 待确认 / 已结算 / 已提现 / 已失效五档，只有已结算进入可提现余额。</td><td>方案 4.4 资金状态与 3.6 返利口径要求；避免把预估误读为余额。</td></tr>
+        <tr><td><b>百分位可信度</b></td><td>百分位页固定展示标准名称、版本、测量方式、适用年龄、L/M/S 完整度与参考性质；不可计算时展示原因而非近似值。</td><td>方案 4.2 与 9.4；群体参考不用于诊断。</td></tr>
+        <tr><td><b>身高预测表达</b></td><td>遗传靶身高与成长轨迹情景分卡展示，给区间不给单点；无父母身高时不伪造靶身高。</td><td>方案 3.4 / 4.3；避免「保证成年身高」暗示。</td></tr>
+        <tr><td><b>过敏原与辅食安全</b></td><td>食谱卡标注「已审核」与具体过敏原；新食材单独提示单一引入并观察 3 天；日记页常驻就医提示。</td><td>方案 4.6 内容与食品安全规则。</td></tr>
+        <tr><td><b>推广披露</b></td><td>商品列表底部、详情页、跳转确认弹层三处披露「含推广链接」；跳转前说明归因条件与失效情形。</td><td>方案 3.6 / 5.1 / 9.3 平台规则。</td></tr>
+        <tr><td><b>儿童隐私</b></td><td>登录页未同意前不收集宝宝信息；创建档案需监护人勾选确认；协作者按宝宝授权、可撤销。</td><td>方案 2.3 / 9.1 未成年人个人信息保护。</td></tr>
+        <tr><td><b>会员墙边界</b></td><td>基础成长记录、百分位与安全信息永久免费；付费权益仅限报告、相册容量与食谱集，并在会员页明示。</td><td>方案 2.1 与 3.7 会员权益要求。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <div class="section-h">
+      <div><h3>评审关注点</h3><p>请重点确认以下四项，确认后即进入开发</p></div>
+      <div class="no">08 / REVIEW</div>
+    </div>
+    <div class="review">
+      <div class="rv">
+        <h4>待确认清单</h4>
+        <ol>
+          <li>视觉方向是否采用「奶油白 + 浅绿 + 暖橙」这一版，主色是否锁定 #286448 / #5FB98A。</li>
+          <li>首页模块顺序是否为：宝宝成长卡 → 今日辅食 → 精选好物 → 月报 Banner；是否需要把「今日辅食」提到成长卡之上。</li>
+          <li>V1.0 是否同时开发会员页与返利提现（当前已出图，但涉及支付与资金合规）。</li>
+          <li>运营后台是否按 6 屏范围开发，或本期仅做内容审核 + 商品管理。</li>
+        </ol>
+        <div class="btn-row"><a class="btn primary" href="./miniapp.html">审阅小程序 23 屏</a><a class="btn line" href="./admin.html">审阅后台 6 屏</a></div>
+      </div>
+      <div class="rv-link">
+        <a href="./miniapp.html"><span class="ic"><svg class="i sm"><use href="#i2-doc"/></svg></span>小程序高保真设计图<b>23 屏</b></a>
+        <a href="./admin.html"><span class="ic" style="background:var(--orange-100);color:var(--orange-700)"><svg class="i sm"><use href="#i2-grid"/></svg></span>运营后台设计图<b>6 屏</b></a>
+        <a href="./miniapp.html"><span class="ic" style="background:var(--blue-100);color:var(--blue)"><svg class="i sm"><use href="#i2-bag"/></svg></span>商品与返利流程<b>4 屏</b></a>
+        <div class="note" style="font-size:10.5px;color:var(--ink-3);line-height:1.7;border-top:1px dashed var(--line);padding-top:12px">设计图以 375×812 与 1240×768 两套画板输出，标注与切图将在开发阶段随 Taro 工程同步产出。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>芽芽成长 · 设计交付 V1.0 · 2026-11-25</span>
+    <span>本设计为产品技术方案 V1.0 的视觉与交互基线，不替代医学、法律、财税审查</span>
+  </footer>
+</div>
+</body>
+</html>

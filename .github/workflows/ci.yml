@@ -1,0 +1,80 @@
+# CI：PR 构建验证（后端 jar / Nuxt SSR / 管理端 / 小程序 weapp）
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  server:
+    name: 后端构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Maven 打包
+        working-directory: server
+        run: mvn -B package -DskipTests
+
+  affiliate-sync:
+    name: 订单同步服务构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Maven 打包
+        working-directory: affiliate-sync
+        run: mvn -B package -DskipTests
+
+  web-mobile:
+    name: 手机 Web 端构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web-mobile/package-lock.json
+      - working-directory: web-mobile
+        run: npm ci
+      - working-directory: web-mobile
+        run: npm run build
+
+  admin-web:
+    name: 管理端构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: admin-web/package-lock.json
+      - working-directory: admin-web
+        run: npm ci
+      - working-directory: admin-web
+        run: npm run build
+
+  miniapp:
+    name: 小程序 weapp 构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: miniapp/package-lock.json
+      - working-directory: miniapp
+        run: npm ci
+      - working-directory: miniapp
+        run: npm run build:weapp

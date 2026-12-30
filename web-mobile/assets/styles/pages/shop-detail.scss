@@ -1,0 +1,167 @@
+@use '../tokens' as *;
+
+.prod-hero {
+  height: 232px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: rgba(255, 255, 255, .95);
+}
+
+.pf-float {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+}
+
+.pf-float .pf {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  background: rgba(255, 255, 255, .92);
+}
+
+.prod-detail {
+  padding: 16px;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.price-row .now {
+  font-size: 28px;
+  font-weight: 700;
+  color: $orange-700;
+  letter-spacing: -.02em;
+  @include num;
+}
+
+.price-row .now small {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.price-row .was {
+  font-size: 11px;
+  color: $ink-4;
+  text-decoration: line-through;
+}
+
+.price-row .rebate {
+  margin-left: auto;
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+  border-radius: $r-tag;
+}
+
+.dot-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: $ink-4;
+}
+
+.tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.rebate-card {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: $r-md;
+  background: linear-gradient(140deg, #FFF7EC, #F6FBEE);
+  border: 1px solid rgba(171, 213, 130, .35);
+}
+
+.rebate-amount {
+  margin-top: 10px;
+}
+
+.num-big {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: $orange-700;
+  line-height: 1.1;
+}
+
+.ladder {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 12px 0 4px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(171, 213, 130, .45);
+}
+
+.l-step {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.l-step .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $green-400;
+  margin-bottom: 3px;
+}
+
+.l-step .dot.on {
+  background: $orange-500;
+  box-shadow: 0 0 0 3px rgba(255, 221, 187, .5);
+}
+
+.l-step .l {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: $ink-2;
+}
+
+.l-step .d {
+  font-size: 9px;
+  color: $ink-3;
+  @include ellipsis;
+}
+
+.l-step .arrow {
+  position: absolute;
+  right: -5px;
+  top: 0;
+}
+
+.info-card {
+  padding: 2px 14px;
+}
+
+.confirm-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.confirm-row .tiny {
+  color: $ink-2;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.copy-link {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: $green-700;
+  text-decoration: underline;
+}

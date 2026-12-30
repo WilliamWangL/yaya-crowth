@@ -1,0 +1,115 @@
+@use '../tokens' as *;
+
+.withdraw-card {
+  padding: 16px;
+  border-radius: $r-md;
+  background: linear-gradient(140deg, #F2FAE8, #DFF0C9 58%, #C7E4A6);
+  color: $green-900;
+  box-shadow: $sh-1;
+}
+
+.withdraw-card .muted { color: rgba(59, 90, 28, .68); }
+.withdraw-card .amount-row .cny { color: $green-900; }
+.withdraw-card .amount-input { color: $green-900; }
+.withdraw-card .amount-row .all {
+  color: $green-900;
+  background: rgba(255, 255, 255, .7);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid $line;
+  margin-bottom: 10px;
+}
+
+.amount-row .cny {
+  font-size: 22px;
+  font-weight: 600;
+  color: $ink;
+}
+
+.amount-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: $ink;
+  height: 48px;
+  @include num;
+}
+
+.amount-row .all {
+  font-size: 12px;
+  color: $green-700;
+  font-weight: 500;
+  flex: none;
+  padding: 4px 2px;
+}
+
+.method-card {
+  margin-top: 12px;
+  padding: 14px;
+}
+
+.method-card .ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: $green-100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.radio-on {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: $green-600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.rule-card {
+  padding: 4px 14px;
+}
+
+.rule-card .r {
+  display: flex;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid $line;
+}
+
+.rule-card .r:last-child {
+  border-bottom: 0;
+}
+
+.rule-card .idx {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: $green-50;
+  color: $green-700;
+  font-size: 9.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 1px;
+}
+
+.rule-card .tiny {
+  flex: 1;
+  color: $ink-2;
+  line-height: 1.6;
+}

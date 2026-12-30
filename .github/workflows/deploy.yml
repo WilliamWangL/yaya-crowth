@@ -1,0 +1,146 @@
+# 部署：push main → 构建镜像推 GHCR → SSH 服务器 docker compose 拉取更新
+# 另含小程序体验版自动上传（miniprogram-ci）
+#
+# 需在仓库 Settings → Secrets and variables → Actions 配置：
+#   Secrets:
+#     DEPLOY_HOST            服务器地址
+#     DEPLOY_USER            SSH 用户名
+#     DEPLOY_SSH_KEY         SSH 私钥（对应公钥加入服务器 authorized_keys）
+#     DEPLOY_PATH            服务器部署目录（内含手动维护的 .env，参考 deploy/.env.example）
+#     GHCR_PULL_TOKEN        服务器拉取镜像用 PAT（read:packages；镜像设为 public 可留空）
+#     GHCR_PULL_USER         PAT 所属 GitHub 用户名（可留空）
+#     WEAPP_UPLOAD_PRIVATE_KEY  小程序代码上传密钥文件内容（公众平台「开发管理-开发设置」下载）
+#   Variables:
+#     WEAPP_APPID            小程序真实 AppID（配置后才会触发上传 job）
+#     WEAPP_API_BASE         小程序请求的公网后端地址（https，需配置 request 合法域名）
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build-images:
+    name: 构建镜像 ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - context: server
+            image: yaya-growth-server
+          - context: web-mobile
+            image: yaya-growth-web
+          - context: admin-web
+            image: yaya-growth-admin
+          - context: affiliate-sync
+            image: yaya-affiliate-sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.image }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.context }}/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+
+  deploy:
+    name: 部署到服务器
+    needs: build-images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: tag
+        run: echo "image_tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: 同步 compose 编排文件
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: deploy/docker-compose.yml
+          target: ${{ secrets.DEPLOY_PATH }}
+          strip_components: 1
+      - name: 拉取镜像并滚动更新
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          IMAGE_NAMESPACE: ${{ github.repository_owner }}
+          IMAGE_TAG: ${{ steps.tag.outputs.image_tag }}
+          GHCR_USER: ${{ secrets.GHCR_PULL_USER }}
+          GHCR_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: DEPLOY_PATH,IMAGE_NAMESPACE,IMAGE_TAG,GHCR_USER,GHCR_TOKEN
+          script_stop: true
+          script: |
+            cd "$DEPLOY_PATH"
+            if [ ! -f .env ]; then
+              echo "缺少 $DEPLOY_PATH/.env，请参考仓库 deploy/.env.example 手动创建" >&2
+              exit 1
+            fi
+            if [ -n "$GHCR_TOKEN" ]; then
+              echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            fi
+            export IMAGE_NAMESPACE IMAGE_TAG
+            docker compose pull
+            docker compose up -d
+            docker image prune -f
+
+  miniapp-upload:
+    name: 小程序体验版上传
+    runs-on: ubuntu-latest
+    # 配置了真实 AppID 与公网后端地址才触发
+    if: ${{ vars.WEAPP_APPID != '' && vars.WEAPP_API_BASE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: miniapp/package-lock.json
+      - working-directory: miniapp
+        run: npm ci
+      - name: 构建 weapp（注入公网后端地址）
+        working-directory: miniapp
+        env:
+          TARO_APP_API_BASE: ${{ vars.WEAPP_API_BASE }}
+        run: npm run build:weapp
+      - name: 上传体验版
+        working-directory: miniapp
+        env:
+          WEAPP_APPID: ${{ vars.WEAPP_APPID }}
+          WEAPP_PRIVATE_KEY: ${{ secrets.WEAPP_UPLOAD_PRIVATE_KEY }}
+          WEAPP_VERSION: 1.0.${{ github.run_number }}
+          WEAPP_DESC: 'CI 自动上传 ${{ github.sha }}'
+        run: |
+          printf '%s' "$WEAPP_PRIVATE_KEY" > private.upload.key
+          WEAPP_PRIVATE_KEY_PATH=private.upload.key node scripts/upload.mjs
+          rm -f private.upload.key

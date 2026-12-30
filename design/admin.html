@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芽芽成长 · 运营后台设计图 V1.0</title>
+<link rel="stylesheet" href="./tokens.css">
+<style>
+body{font-size:13px}
+.page{max-width:1600px}
+.admin{width:1240px;margin:0 auto;background:#F7F8F5;border-radius:16px;overflow:hidden;box-shadow:0 18px 46px rgba(60,54,40,.16);display:flex;height:768px;border:1px solid #E8E4D8;font-size:12.5px}
+.admin-cap{margin:0 0 10px;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2)}
+.admin-cap b{font-size:11.5px;color:var(--green-700);background:var(--green-100);border-radius:6px;padding:2px 6px;font-weight:600}
+.admin-cap span{margin-left:auto;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}
+.admin-wrap{margin-top:40px}
+.admin-wrap .admin{overflow-x:auto}
+
+/* 侧边栏 */
+.sidebar{width:198px;flex:none;background:#FFFCF6;border-right:1px solid #EDE8DC;padding:16px 11px 14px;display:flex;flex-direction:column}
+.logo-row{display:flex;align-items:center;gap:9px;padding:0 7px 16px}
+.logo-sm{width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#8AD3AB,#3D8560);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.logo-row .nm{font-size:13.5px;font-weight:650;letter-spacing:.01em}
+.logo-row .sb2{font-size:10px;color:var(--ink-3);margin-top:1px}
+.nav-group{margin-top:13px}
+.nav-group .g{font-size:10px;color:#A7AAA0;letter-spacing:.1em;padding:0 9px;margin-bottom:5px}
+.sitem{display:flex;align-items:center;gap:8px;height:35px;padding:0 9px;border-radius:9px;color:var(--ink-2);margin-bottom:2px}
+.sitem .i{width:17px;height:17px;stroke-width:1.7}
+.sitem.on{background:var(--green-100);color:var(--green-700);font-weight:600}
+.sitem .badge{margin-left:auto;font-size:10px;background:var(--orange-500);color:#fff;border-radius:7px;padding:1px 5px;font-weight:600}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.side-bottom .who{display:flex;align-items:center;gap:8px;padding:6px 7px}
+.side-bottom .who .nm{font-size:12px;font-weight:600}
+.side-bottom .who .rl{font-size:10px;color:var(--ink-3);margin-top:1px}
+
+/* 主区 */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:#F7F8F5}
+.topbar{height:54px;flex:none;background:#fff;border-bottom:1px solid #EEE9DD;display:flex;align-items:center;gap:10px;padding:0 18px}
+.crumb2{font-size:13px;font-weight:600}
+.crumb2 .p{color:var(--ink-3);font-weight:400;margin-right:6px}
+.search-mini{display:flex;align-items:center;gap:6px;background:#F7F5EE;border-radius:9px;height:31px;padding:0 10px;color:#A6A99F;font-size:11.5px;width:208px;margin-left:auto}
+.top-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--ink-2);border:1px solid #EDE8DC;background:#fff;position:relative}
+.top-ic::after{content:"";position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--orange-500)}
+.avatar-sm{width:29px;height:29px;border-radius:9px;background:linear-gradient(145deg,#FFBC8B,#EF8443);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.content{flex:1;padding:16px 18px;min-height:0;overflow:hidden}
+.content.scroll{overflow-y:auto}
+
+/* KPI / 面板 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.kpi{background:#fff;border-radius:11px;border:1px solid #F0ECE2;padding:13px 15px}
+.kpi .k{font-size:11px;color:var(--ink-3);display:flex;align-items:center;justify-content:space-between}
+.kpi .v{font-size:24px;font-weight:700;margin-top:5px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .d{font-size:10.5px;margin-top:5px;color:var(--ink-3)}
+.kpi .up{color:var(--green-700)}
+.kpi .down{color:var(--red)}
+.panel{background:#fff;border-radius:11px;border:1px solid #F0ECE2;padding:12px 14px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.panel-h h3{margin:0;font-size:13px;font-weight:650}
+.panel-h .r{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:4px}
+.grid-2{display:grid;grid-template-columns:1.55fr 1fr;gap:11px;margin-top:11px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:11px}
+.chart-svg2{width:100%;height:148px;display:block}
+.legend2{display:flex;gap:14px;font-size:10.5px;color:var(--ink-3);margin-top:6px}
+.legend2 i{display:inline-block;width:12px;height:0;border-top:2px solid var(--green-500);margin-right:4px;vertical-align:middle}
+.legend2 i.o{border-color:var(--orange-500)}
+.legend2 i.d{border-top:1.5px dashed var(--line-2)}
+.todo{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #F2EEE5;font-size:12px}
+.todo:last-child{border-bottom:0}
+.todo .t{width:6px;height:6px;border-radius:50%;background:var(--orange-500);flex:none}
+.todo .t.g{background:var(--green-500)}
+.todo .n{margin-left:auto;font-weight:650;color:var(--orange-700);font-variant-numeric:tabular-nums;font-size:12px}
+.todo .s{font-size:10.5px;color:var(--ink-3)}
+
+/* 表格 */
+.filters{display:flex;align-items:center;gap:7px;margin-bottom:11px;flex-wrap:wrap}
+.f-inp{height:30px;border:1px solid #E6E1D5;border-radius:8px;padding:0 10px;font-size:11.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px;background:#fff}
+.f-inp.sel{min-width:118px;justify-content:space-between}
+.f-inp .i{width:13px;height:13px;color:var(--ink-3)}
+.sp{flex:1}
+.btn{height:31px;padding:0 12px;border-radius:8px;border:1px solid #E6E1D5;background:#fff;font-size:12px;font-family:inherit;color:var(--ink);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn .i{width:14px;height:14px}
+.btn.pri{background:var(--green-700);border-color:var(--green-700);color:#fff}
+.btn.warm{background:var(--orange-100);border-color:#F6D3B6;color:var(--orange-700)}
+.btn.sm{height:26px;font-size:11px;padding:0 8px;border-radius:7px}
+.btn.plain{border-color:transparent;background:transparent;color:var(--green-700)}
+.btn-row{display:flex;gap:5px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0}
+.tbl th{font-size:10.5px;color:var(--ink-3);font-weight:500;text-align:left;padding:8px;background:#FAF8F2;border-top:1px solid #F3EFE5;border-bottom:1px solid #F3EFE5;white-space:nowrap}
+.tbl th:first-child{border-radius:7px 0 0 7px;border-left:1px solid #F3EFE5}
+.tbl th:last-child{border-radius:0 7px 7px 0;border-right:1px solid #F3EFE5}
+.tbl td{padding:8px;border-bottom:1px solid #F5F2EA;font-size:12px;color:#33352F;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .nm{font-weight:550}
+.tbl .sm{font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.tbl .num{font-variant-numeric:tabular-nums}
+.tbl .rt{text-align:right}
+.tbl .ct{text-align:center}
+.tbl-wrap{border:1px solid #F0ECE2;border-radius:11px;background:#fff;padding:10px 12px;overflow-x:auto}
+.pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;padding-top:10px;font-size:11px;color:var(--ink-3)}
+.pager .b{min-width:24px;height:24px;border-radius:6px;border:1px solid #E6E1D5;display:grid;place-items:center;background:#fff;font-size:11px}
+.pager .b.on{background:var(--green-700);border-color:var(--green-700);color:#fff}
+
+/* 状态 / 标签 */
+.st{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:5px;font-size:10.5px;white-space:nowrap}
+.st::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.st.g{background:var(--green-100);color:var(--green-700)}
+.st.o{background:var(--orange-100);color:#B45C1E}
+.st.y{background:var(--gold-100);color:#8A6414}
+.st.r{background:var(--red-100);color:#A6402F}
+.st.b{background:var(--blue-100);color:#3A62C4}
+.st.n{background:#F2F0E9;color:#6B6E66}
+.tg{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;font-size:10px;background:#F4F2EC;color:var(--ink-2)}
+.tg.g{background:var(--green-100);color:var(--green-700)}
+.tg.o{background:var(--orange-100);color:var(--orange-700)}
+.tg.b{background:var(--blue-100);color:#3A62C4}
+.alert-box{border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.6;background:var(--gold-100);color:#7C5B16;border:1px solid #F3E3C2;display:flex;gap:7px;align-items:flex-start}
+.alert-box .i{width:13px;height:13px;margin-top:1px;flex:none}
+.alert-box.blue{background:var(--blue-100);color:#34538F;border-color:#DCE5FB}
+.alert-box.green{background:var(--green-50);color:var(--green-700);border-color:#DCEEE3}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:11px}
+.mini-stat{background:#fff;border:1px solid #F0ECE2;border-radius:10px;padding:10px 12px}
+.mini-stat .k{font-size:10.5px;color:var(--ink-3)}
+.mini-stat .v{font-size:17px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.mini-stat .s{font-size:10px;color:var(--ink-3);margin-top:2px}
+.split-2{display:grid;grid-template-columns:1fr 268px;gap:11px}
+.side-panel{background:#fff;border:1px solid #F0ECE2;border-radius:11px;padding:13px 14px}
+.side-panel h4{margin:0 0 8px;font-size:12.5px;font-weight:650}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:6px 0;border-bottom:1px dashed #F2EEE5}
+.kv:last-child{border:0}
+.kv .k{color:var(--ink-3)}
+.kv .v{font-weight:550;text-align:right}
+.timeline-item{display:flex;gap:8px;font-size:11px;line-height:1.55;padding:7px 0;border-bottom:1px dashed #F2EEE5}
+.timeline-item:last-child{border:0}
+.timeline-item .tm{color:var(--ink-4);font-variant-numeric:tabular-nums;flex:none;width:36px}
+.chart-legend3{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--ink-3)}
+.chart-legend3 span{display:flex;align-items:center;gap:4px}
+.chart-legend3 i{width:7px;height:7px;border-radius:2px;background:var(--green-500)}
+.chart-legend3 i.o{background:var(--orange-500)}
+.chart-legend3 i.g{background:var(--ink-4)}
+.progress{height:6px;border-radius:99px;background:#F1EEE5;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#86CFA8,#3D8560)}
+@media (max-width:1360px){.admin{transform:scale(.86);transform-origin:top left;margin-bottom:-100px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="a-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="a-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6.5 16.5 10 12.5l3 2.2 5-7"/><path d="M15.5 7.7H18v2.5"/></symbol>
+<symbol id="a-doc" viewBox="0 0 24 24"><path d="M6 3.6h8l4 4v12.8H6z"/><path d="M14 3.6v4h4M9 13h6M9 16.4h4"/></symbol>
+<symbol id="a-bowl" viewBox="0 0 24 24"><path d="M3.6 11h16.8a8.4 8.4 0 0 1-8.4 8.4A8.4 8.4 0 0 1 3.6 11Z"/><path d="M8.4 7.6c0-1.3 1.1-1.7 1.1-3"/></symbol>
+<symbol id="a-bag" viewBox="0 0 24 24"><path d="M5.2 8h13.6l-1 12.3a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="a-wallet" viewBox="0 0 24 24"><rect x="3.4" y="6" width="17.2" height="13" rx="3"/><path d="M3.4 10.2h17.2"/><circle cx="16.6" cy="14.7" r="1.2"/></symbol>
+<symbol id="a-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v5.4c0 4.4-2.9 7.7-7 9.1-4.1-1.4-7-4.7-7-9.1V6.1z"/><path d="M9 12.1l2 2 4-4.2"/></symbol>
+<symbol id="a-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.2c.7-3.8 3.6-5.7 7.2-5.7s6.5 1.9 7.2 5.7"/></symbol>
+<symbol id="a-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.6v2.1M12 18.3v2.1M3.6 12h2.1M18.3 12h2.1M6.2 6.2l1.5 1.5M16.3 16.3l1.5 1.5M17.8 6.2l-1.5 1.5M7.7 16.3l-1.5 1.5"/></symbol>
+<symbol id="a-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/></symbol>
+<symbol id="a-bell" viewBox="0 0 24 24"><path d="M6.6 16.4V11a5.4 5.4 0 0 1 10.8 0v5.4l1.5 2H5.1z"/><path d="M10 20.3a2.3 2.3 0 0 0 4 0"/></symbol>
+<symbol id="a-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-13.6-4.6L4 8.6"/><path d="M4 4.6v4h4"/><path d="M4 13a8 8 0 0 0 13.6 4.6L20 15.4"/><path d="M20 19.4v-4h-4"/></symbol>
+<symbol id="a-check" viewBox="0 0 24 24"><path d="M5 12.4l4.6 4.6L19 7.4"/></symbol>
+<symbol id="a-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="a-chev" viewBox="0 0 24 24"><path d="M9.5 5.5 17 12l-7.5 6.5"/></symbol>
+<symbol id="a-down" viewBox="0 0 24 24"><path d="M6 9.5 12 16l6-6.5"/></symbol>
+<symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="a-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/></symbol>
+<symbol id="a-alert" viewBox="0 0 24 24"><path d="M12 3.8 21 20H3z"/><path d="M12 9.5v4.6M12 17.4h.01"/></symbol>
+<symbol id="a-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2M12 7.9h.01"/></symbol>
+<symbol id="a-lock" viewBox="0 0 24 24"><rect x="5" y="10.4" width="14" height="10.2" rx="2.6"/><path d="M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4"/></symbol>
+<symbol id="a-horn" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.2a4 4 0 0 1 0 5.6"/></symbol>
+</defs></svg>
+
+<div class="page">
+  <header class="page-head">
+    <div class="brand">
+      <div class="logo">芽</div>
+      <div>
+        <h1>芽芽成长 · 运营后台设计图</h1>
+        <p>Vue 3 + Element Plus · RBAC 后台 · 1240 × 768 高保真</p>
+      </div>
+    </div>
+    <nav class="page-nav">
+      <a href="./index.html">设计规范</a>
+      <a href="./miniapp.html">小程序</a>
+      <a href="./admin.html" class="on">运营后台</a>
+    </nav>
+  </header>
+  <div class="crumb">覆盖 V1.0 后台核心职责：内容审核、商品与推广位、联盟订单与返利台账、提现双人复核、生长标准版本管理。共 <b>6 屏</b>。</div>
+
+  <!-- A1 数据概览 -->
+  <div class="admin-wrap">
+    <div class="admin-cap"><b>A1</b> 工作台 · 数据概览<span>Dashboard</span></div>
+    <div class="admin">
+      <aside class="sidebar">
+        <div class="logo-row"><div class="logo-sm">芽</div><div><div class="nm">芽芽成长</div><div class="sb2">运营管理后台</div></div></div>
+        <div class="nav-group"><div class="g">概览</div>
+          <div class="sitem on"><svg class="i"><use href="#a-grid"/></svg>数据概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-chart"/></svg>经营分析</div>
+        </div>
+        <div class="nav-group"><div class="g">内容运营</div>
+          <div class="sitem"><svg class="i"><use href="#a-doc"/></svg>文章与专题</div>
+          <div class="sitem"><svg class="i"><use href="#a-bowl"/></svg>食谱与视频<span class="badge">12</span></div>
+          <div class="sitem"><svg class="i"><use href="#a-user"/></svg>用户与宝宝</div>
+        </div>
+        <div class="nav-group"><div class="g">商品与联盟</div>
+          <div class="sitem"><svg class="i"><use href="#a-bag"/></svg>商品管理</div>
+          <div class="sitem"><svg class="i"><use href="#a-refresh"/></svg>联盟订单</div>
+          <div class="sitem"><svg class="i"><use href="#a-wallet"/></svg>返利与提现</div>
+        </div>
+        <div class="nav-group"><div class="g">系统</div>
+          <div class="sitem"><svg class="i"><use href="#a-shield"/></svg>角色权限</div>
+          <div class="sitem"><svg class="i"><use href="#a-lock"/></svg>审计日志</div>
+          <div class="sitem"><svg class="i"><use href="#a-gear"/></svg>标准与配置</div>
+        </div>
+        <div class="side-bottom"><div class="who"><div class="avatar-sm">运</div><div><div class="nm">内容运营 · 林岚</div><div class="rl">内容运营角色</div></div></div></div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumb2"><span class="p">工作台 /</span>数据概览</div>
+          <div class="search-mini"><svg class="i" style="width:13px;height:13px"><use href="#a-search"/></svg>搜索用户、订单、食谱</div>
+          <div class="top-ic"><svg class="i" style="width:15px;height:15px"><use href="#a-bell"/></svg></div>
+          <div class="avatar-sm">林</div>
+        </div>
+        <div class="content">
+          <div class="filters" style="margin-bottom:11px">
+            <span style="font-size:13px;font-weight:650">今日概览</span>
+            <span class="tg g">数据截至 11-25 10:30</span>
+            <div class="sp"></div>
+            <div class="f-inp sel">近 7 天<svg class="i"><use href="#a-down"/></svg></div>
+            <button class="btn"><svg class="i"><use href="#a-download"/></svg>导出</button>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="k">今日活跃用户<span class="tg">DAU</span></div><div class="v">1,286</div><div class="d up">↑ 6.2% 较昨日</div></div>
+            <div class="kpi"><div class="k">新建宝宝档案</div><div class="v">214</div><div class="d up">↑ 3.1% 较昨日</div></div>
+            <div class="kpi"><div class="k">联盟点击</div><div class="v">3,420</div><div class="d up">↑ 12.4% 较昨日</div></div>
+            <div class="kpi"><div class="k">有效佣金</div><div class="v">¥4,186</div><div class="d down">↓ 1.8% 较昨日</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-h"><h3>成长记录与联盟转化趋势</h3><div class="r">按日<svg class="i" style="width:12px;height:12px"><use href="#a-down"/></svg></div></div>
+              <svg class="chart-svg2" viewBox="0 0 640 148" preserveAspectRatio="none">
+                <line x1="34" y1="18" x2="630" y2="18" stroke="#F1EDE3"/>
+                <line x1="34" y1="54" x2="630" y2="54" stroke="#F1EDE3"/>
+                <line x1="34" y1="90" x2="630" y2="90" stroke="#F1EDE3"/>
+                <line x1="34" y1="126" x2="630" y2="126" stroke="#F1EDE3"/>
+                <text x="0" y="21" font-size="9" fill="#B9BCB3">6k</text>
+                <text x="0" y="57" font-size="9" fill="#B9BCB3">4k</text>
+                <text x="0" y="93" font-size="9" fill="#B9BCB3">2k</text>
+                <text x="0" y="129" font-size="9" fill="#B9BCB3">0</text>
+                <path d="M34 104C90 98 130 88 186 84 250 79 300 66 360 62 424 58 480 46 542 44 580 43 606 40 630 37" fill="none" stroke="#7FC49E" stroke-width="2"/>
+                <path d="M34 118C90 114 130 108 186 104 250 98 300 96 360 90 424 86 480 80 542 78 580 77 606 74 630 72" fill="none" stroke="#FF9F62" stroke-width="2"/>
+                <path d="M34 112C90 108 130 100 186 96 250 92 300 86 360 82 424 78 480 70 542 68 580 67 606 64 630 62" fill="none" stroke="#C9C4B6" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="630" cy="37" r="3.4" fill="#fff" stroke="#5FB98A" stroke-width="2"/>
+                <circle cx="630" cy="72" r="3.4" fill="#fff" stroke="#FF9F62" stroke-width="2"/>
+                <text x="40" y="144" font-size="9" fill="#B9BCB3">11-19</text>
+                <text x="150" y="144" font-size="9" fill="#B9BCB3">11-20</text>
+                <text x="260" y="144" font-size="9" fill="#B9BCB3">11-21</text>
+                <text x="370" y="144" font-size="9" fill="#B9BCB3">11-22</text>
+                <text x="480" y="144" font-size="9" fill="#B9BCB3">11-23</text>
+                <text x="590" y="144" font-size="9" fill="#B9BCB3">11-25</text>
+              </svg>
+              <div class="legend2"><span><i></i>成长记录</span><span><i class="o"></i>联盟点击</span><span><i class="d"></i>有效订单</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h3>待处理事项</h3><div class="r">全部 9</div></div>
+              <div class="todo"><span class="t"></span><div><div>食谱待审核</div><div class="s">含新食材与过敏原变更</div></div><span class="n">12</span></div>
+              <div class="todo"><span class="t"></span><div><div>订单无法归因</div><div class="s">进入人工核查队列</div></div><span class="n">3</span></div>
+              <div class="todo"><span class="t"></span><div><div>提现待复核</div><div class="s">需财务双人复核</div></div><span class="n">5</span></div>
+              <div class="todo"><span class="t g"></span><div><div>商品同步成功</div><div class="s">10:20 三平台批量任务</div></div><span class="n" style="color:var(--green-700)">OK</span></div>
+              <div class="todo"><span class="t g"></span><div><div>对账完成</div><div class="s">淘宝 11-24 批次</div></div><span class="n" style="color:var(--green-700)">OK</span></div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="panel">
+              <div class="panel-h"><h3>内容审核队列</h3><span class="tg o">12 待审</span></div>
+              <div class="kv"><span class="k">食谱</span><span class="v">8</span></div>
+              <div class="kv"><span class="k">文章</span><span class="v">3</span></div>
+              <div class="kv"><span class="k">视频</span><span class="v">1</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h3>返利状态分布</h3><span class="tg">本周</span></div>
+              <div class="kv"><span class="k"><span class="st g" style="height:16px">已结算</span></span><span class="v">¥1,286</span></div>
+              <div class="kv"><span class="k"><span class="st y" style="height:16px">待确认</span></span><span class="v">¥742</span></div>
+              <div class="kv"><span class="k"><span class="st r" style="height:16px">已冲正</span></span><span class="v">−¥86</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h3>系统健康</h3><span class="st g">正常</span></div>
+              <div class="kv"><span class="k">联盟接口成功率</span><span class="v">98.7%</span></div>
+              <div class="kv"><span class="k">订单拉取延迟</span><span class="v">3 min</span></div>
+              <div class="kv"><span class="k">API P95</span><span class="v">182 ms</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A2 内容审核 -->
+  <div class="admin-wrap">
+    <div class="admin-cap"><b>A2</b> 内容运营 · 食谱审核<span>Content Review</span></div>
+    <div class="admin">
+      <aside class="sidebar">
+        <div class="logo-row"><div class="logo-sm">芽</div><div><div class="nm">芽芽成长</div><div class="sb2">运营管理后台</div></div></div>
+        <div class="nav-group"><div class="g">概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-grid"/></svg>数据概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-chart"/></svg>经营分析</div>
+        </div>
+        <div class="nav-group"><div class="g">内容运营</div>
+          <div class="sitem"><svg class="i"><use href="#a-doc"/></svg>文章与专题</div>
+          <div class="sitem on"><svg class="i"><use href="#a-bowl"/></svg>食谱与视频<span class="badge">12</span></div>
+          <div class="sitem"><svg class="i"><use href="#a-user"/></svg>用户与宝宝</div>
+        </div>
+        <div class="nav-group"><div class="g">商品与联盟</div>
+          <div class="sitem"><svg class="i"><use href="#a-bag"/></svg>商品管理</div>
+          <div class="sitem"><svg class="i"><use href="#a-refresh"/></svg>联盟订单</div>
+          <div class="sitem"><svg class="i"><use href="#a-wallet"/></svg>返利与提现</div>
+        </div>
+        <div class="nav-group"><div class="g">系统</div>
+          <div class="sitem"><svg class="i"><use href="#a-shield"/></svg>角色权限</div>
+          <div class="sitem"><svg class="i"><use href="#a-lock"/></svg>审计日志</div>
+          <div class="sitem"><svg class="i"><use href="#a-gear"/></svg>标准与配置</div>
+        </div>
+        <div class="side-bottom"><div class="who"><div class="avatar-sm">林</div><div><div class="nm">内容运营 · 林岚</div><div class="rl">内容运营角色</div></div></div></div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumb2"><span class="p">内容运营 /</span>食谱与视频 / 审核</div>
+          <div class="search-mini"><svg class="i" style="width:13px;height:13px"><use href="#a-search"/></svg>搜索食谱名称或 ID</div>
+          <div class="top-ic"><svg class="i" style="width:15px;height:15px"><use href="#a-bell"/></svg></div>
+          <div class="avatar-sm">林</div>
+        </div>
+        <div class="content">
+          <div class="filters">
+            <div class="f-inp sel">内容类型：食谱<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">状态：待审核<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">适用月龄：8–10 月<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp"><svg class="i"><use href="#a-search"/></svg>关键词</div>
+            <div class="sp"></div>
+            <button class="btn"><svg class="i"><use href="#a-refresh"/></svg>刷新</button>
+            <button class="btn pri"><svg class="i"><use href="#a-check"/></svg>批量通过</button>
+          </div>
+
+          <div class="alert-box" style="margin-bottom:11px"><svg class="i"><use href="#a-alert"/></svg><span>发布前必须人工审核：适用月龄、食材克数、质地、过敏原、食物安全与窒息风险提示。不向 1 岁以下推荐蜂蜜，整颗坚果/葡萄等高危形态不得作为直接食用建议。</span></div>
+
+          <div class="split-2">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th style="width:26px"><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></th><th>食谱</th><th>适用月龄</th><th>过敏原</th><th>提交人</th><th>提交时间</th><th>状态</th><th style="width:118px">操作</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                    <td><div class="nm">三文鱼豆腐羹</div><div class="sm">FOOD-202611-088 · v1.0</div></td>
+                    <td>8–10 月</td><td><span class="tg o">鱼类（新增）</span></td><td>周岚</td><td class="num">11-25 09:12</td><td><span class="st o">待审核</span></td>
+                    <td><div class="btn-row"><button class="btn sm pri">通过</button><button class="btn sm warm">驳回</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                    <td><div class="nm">南瓜牛肉小米粥</div><div class="sm">FOOD-202611-087 · v1.2 修订</div></td>
+                    <td>8–10 月</td><td><span class="tg g">无麸质 / 无蛋奶</span></td><td>周岚</td><td class="num">11-25 08:40</td><td><span class="st o">待审核</span></td>
+                    <td><div class="btn-row"><button class="btn sm pri">通过</button><button class="btn sm warm">驳回</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                    <td><div class="nm">西兰花鸡肉碎碎面</div><div class="sm">FOOD-202611-086 · v1.1 配方调整</div></td>
+                    <td>8–10 月</td><td><span class="tg o">小麦</span></td><td>陈默</td><td class="num">11-24 17:26</td><td><span class="st o">待审核</span></td>
+                    <td><div class="btn-row"><button class="btn sm pri">通过</button><button class="btn sm warm">驳回</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                    <td><div class="nm">香甜南瓜蒸糕（手指食物）</div><div class="sm">FOOD-202611-085 · 新增视频</div></td>
+                    <td>10–12 月</td><td><span class="tg o">鸡蛋</span><span class="tg">窒息风险提示缺失</span></td><td>陈默</td><td class="num">11-24 16:02</td><td><span class="st r">需补充</span></td>
+                    <td><div class="btn-row"><button class="btn sm">编辑</button><button class="btn sm warm">驳回</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                    <td><div class="nm">苹果山药泥</div><div class="sm">FOOD-202611-084 · v1.0</div></td>
+                    <td>6–8 月</td><td><span class="tg g">无已知过敏原</span></td><td>周岚</td><td class="num">11-24 11:30</td><td><span class="st b">已通过</span></td>
+                    <td><div class="btn-row"><button class="btn sm">查看</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                    <td><div class="nm">牛肉蔬菜软饭</div><div class="sm">FOOD-202611-083 · v1.0</div></td>
+                    <td>12–18 月</td><td><span class="tg g">无麸质</span></td><td>陈默</td><td class="num">11-23 15:48</td><td><span class="st g">已发布</span></td>
+                    <td><div class="btn-row"><button class="btn sm">查看</button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="pager"><span>共 28 条</span><span class="b">‹</span><span class="b on">1</span><span class="b">2</span><span class="b">3</span><span class="b">›</span></div>
+            </div>
+
+            <div>
+              <div class="side-panel">
+                <h4>审核要点（三文鱼豆腐羹）</h4>
+                <div class="kv"><span class="k">适用月龄</span><span class="v">8–10 月 <span class="st g" style="height:16px">符合</span></span></div>
+                <div class="kv"><span class="k">食材克数</span><span class="v">已填写</span></div>
+                <div class="kv"><span class="k">质地描述</span><span class="v">细泥 → 小颗粒</span></div>
+                <div class="kv"><span class="k">过敏原</span><span class="v" style="color:#B45C1E">鱼类 · 大豆</span></div>
+                <div class="kv"><span class="k">窒息风险提示</span><span class="v" style="color:#A6402F">缺失</span></div>
+                <div class="kv"><span class="k">营养来源</span><span class="v">中国食物成分表</span></div>
+                <div class="alert-box" style="margin-top:10px"><svg class="i"><use href="#a-alert"/></svg><span>首次添加鱼类需提示家长单一引入、观察 3 天；需补充窒息风险提示后方可发布。</span></div>
+                <div class="btn-row" style="margin-top:10px"><button class="btn" style="flex:1">驳回并留言</button><button class="btn pri" style="flex:1">通过审核</button></div>
+              </div>
+              <div class="side-panel" style="margin-top:11px">
+                <h4>审核轨迹</h4>
+                <div class="timeline-item"><span class="tm">09:12</span><span>周岚 提交审核（含新食材鱼类）</span></div>
+                <div class="timeline-item"><span class="tm">09:20</span><span>系统校验：过敏原字段完整</span></div>
+                <div class="timeline-item"><span class="tm">10:05</span><span>林岚 查看并标记「需补充」</span></div>
+                <div class="timeline-item"><span class="tm">10:08</span><span>已通知提交人补充提示文案</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A3 商品与推广位 -->
+  <div class="admin-wrap">
+    <div class="admin-cap"><b>A3</b> 商品运营 · 商品与推广位<span>Products &amp; Promotion</span></div>
+    <div class="admin">
+      <aside class="sidebar">
+        <div class="logo-row"><div class="logo-sm">芽</div><div><div class="nm">芽芽成长</div><div class="sb2">运营管理后台</div></div></div>
+        <div class="nav-group"><div class="g">概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-grid"/></svg>数据概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-chart"/></svg>经营分析</div>
+        </div>
+        <div class="nav-group"><div class="g">内容运营</div>
+          <div class="sitem"><svg class="i"><use href="#a-doc"/></svg>文章与专题</div>
+          <div class="sitem"><svg class="i"><use href="#a-bowl"/></svg>食谱与视频</div>
+          <div class="sitem"><svg class="i"><use href="#a-user"/></svg>用户与宝宝</div>
+        </div>
+        <div class="nav-group"><div class="g">商品与联盟</div>
+          <div class="sitem on"><svg class="i"><use href="#a-bag"/></svg>商品管理</div>
+          <div class="sitem"><svg class="i"><use href="#a-refresh"/></svg>联盟订单</div>
+          <div class="sitem"><svg class="i"><use href="#a-wallet"/></svg>返利与提现</div>
+        </div>
+        <div class="nav-group"><div class="g">系统</div>
+          <div class="sitem"><svg class="i"><use href="#a-shield"/></svg>角色权限</div>
+          <div class="sitem"><svg class="i"><use href="#a-lock"/></svg>审计日志</div>
+          <div class="sitem"><svg class="i"><use href="#a-gear"/></svg>标准与配置</div>
+        </div>
+        <div class="side-bottom"><div class="who"><div class="avatar-sm">苏</div><div><div class="nm">商品运营 · 苏青</div><div class="rl">商品运营角色</div></div></div></div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumb2"><span class="p">商品与联盟 /</span>商品管理</div>
+          <div class="search-mini"><svg class="i" style="width:13px;height:13px"><use href="#a-search"/></svg>搜索商品 ID / 标题</div>
+          <div class="top-ic"><svg class="i" style="width:15px;height:15px"><use href="#a-bell"/></svg></div>
+          <div class="avatar-sm">苏</div>
+        </div>
+        <div class="content">
+          <div class="filters">
+            <div class="f-inp sel">平台：全部<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">类目：喂养工具<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">状态：在推<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp"><svg class="i"><use href="#a-search"/></svg>关键词</div>
+            <div class="sp"></div>
+            <span class="tg g">最近同步 11-25 10:20</span>
+            <button class="btn"><svg class="i"><use href="#a-refresh"/></svg>立即同步</button>
+            <button class="btn pri"><svg class="i"><use href="#a-plus"/></svg>手动添加商品</button>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="k">在推商品</div><div class="v">1,842</div><div class="s">三平台去重后</div></div>
+            <div class="mini-stat"><div class="k">今日失效</div><div class="v" style="color:var(--orange-700)">26</div><div class="s">已自动隐藏购买入口</div></div>
+            <div class="mini-stat"><div class="k">同步失败</div><div class="v" style="color:var(--red)">3</div><div class="s">签名或限流，已重试 2 次</div></div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>商品</th><th>平台</th><th class="rt">券后价</th><th class="rt">佣金率</th><th class="rt">用户返利比例</th><th>推广位 / PID</th><th>价格更新</th><th>状态</th><th style="width:104px">操作</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="nm">婴儿恒温调奶器 智能保温 1.2L</div><div class="sm">SKU-88201 · 母婴电器 / 调奶器</div></td>
+                  <td><span class="tg o">淘宝</span></td><td class="rt num">¥129.00</td><td class="rt num">5.00%</td><td class="rt num">5.00%</td><td class="sm">mm_128_01</td><td class="num">10:20</td><td><span class="st g">在推</span></td>
+                  <td><div class="btn-row"><button class="btn sm">编辑</button><button class="btn sm plain">下线</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">宝宝辅食硅胶软勺 2 支装</div><div class="sm">SKU-88202 · 辅食工具 / 餐具</div></td>
+                  <td><span class="tg b">京东</span></td><td class="rt num">¥29.90</td><td class="rt num">4.00%</td><td class="rt num">4.00%</td><td class="sm">jd_3391_07</td><td class="num">09:46</td><td><span class="st g">在推</span></td>
+                  <td><div class="btn-row"><button class="btn sm">编辑</button><button class="btn sm plain">下线</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">婴儿手口湿巾 80 抽×6 包 无香型</div><div class="sm">SKU-88203 · 洗护 / 湿巾</div></td>
+                  <td><span class="tg o">拼多多</span></td><td class="rt num">¥19.90</td><td class="rt num">4.20%</td><td class="rt num">4.00%</td><td class="sm">pdd_771_02</td><td class="num">08:30</td><td><span class="st g">在推</span></td>
+                  <td><div class="btn-row"><button class="btn sm">编辑</button><button class="btn sm plain">下线</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">宝宝成长纪念相册 可写式</div><div class="sm">SKU-88204 · 文具 / 相册</div></td><td><span class="tg o">淘宝</span></td><td class="rt num">¥45.00</td><td class="rt num">4.20%</td><td class="rt num">4.00%</td><td class="sm">mm_128_01</td><td class="num">07:55</td><td><span class="st y">优惠已过期</span></td>
+                  <td><div class="btn-row"><button class="btn sm">改券</button><button class="btn sm plain">下线</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">婴儿洗衣液 1L 无香型</div><div class="sm">SKU-88205 · 洗护 / 洗衣</div></td><td><span class="tg b">京东</span></td><td class="rt num">¥39.90</td><td class="rt num">4.00%</td><td class="rt num">4.00%</td><td class="sm">jd_3391_07</td><td class="num">11-24</td><td><span class="st r">已失效</span></td>
+                  <td><div class="btn-row"><button class="btn sm">重新同步</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">婴儿防胀气奶瓶 240ml</div><div class="sm">SKU-88206 · 喂养工具 / 奶瓶</div></td><td><span class="tg o">淘宝</span></td><td class="rt num">¥88.00</td><td class="rt num">5.60%</td><td class="rt num">5.00%</td><td class="sm">mm_128_02</td><td class="num">10:20</td><td><span class="st b">待审核</span></td>
+                  <td><div class="btn-row"><button class="btn sm pri">审核</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager"><span>共 1,842 条</span><span class="b">‹</span><span class="b on">1</span><span class="b">2</span><span class="b">3</span><span class="b">…</span><span class="b">›</span></div>
+          </div>
+          <div class="alert-box blue" style="margin-top:10px"><svg class="i"><use href="#a-info"/></svg><span>商品数据以平台_product_id + 平台为唯一键 upsert，保留历史价格与佣金快照；下架、失效或无推广权限商品自动隐藏购买入口。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 联盟订单 -->
+  <div class="admin-wrap">
+    <div class="admin-cap"><b>A4</b> 联盟订单 · 归因与返利台账<span>Affiliate Orders</span></div>
+    <div class="admin">
+      <aside class="sidebar">
+        <div class="logo-row"><div class="logo-sm">芽</div><div><div class="nm">芽芽成长</div><div class="sb2">运营管理后台</div></div></div>
+        <div class="nav-group"><div class="g">概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-grid"/></svg>数据概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-chart"/></svg>经营分析</div>
+        </div>
+        <div class="nav-group"><div class="g">内容运营</div>
+          <div class="sitem"><svg class="i"><use href="#a-doc"/></svg>文章与专题</div>
+          <div class="sitem"><svg class="i"><use href="#a-bowl"/></svg>食谱与视频</div>
+          <div class="sitem"><svg class="i"><use href="#a-user"/></svg>用户与宝宝</div>
+        </div>
+        <div class="nav-group"><div class="g">商品与联盟</div>
+          <div class="sitem"><svg class="i"><use href="#a-bag"/></svg>商品管理</div>
+          <div class="sitem on"><svg class="i"><use href="#a-refresh"/></svg>联盟订单</div>
+          <div class="sitem"><svg class="i"><use href="#a-wallet"/></svg>返利与提现</div>
+        </div>
+        <div class="nav-group"><div class="g">系统</div>
+          <div class="sitem"><svg class="i"><use href="#a-shield"/></svg>角色权限</div>
+          <div class="sitem"><svg class="i"><use href="#a-lock"/></svg>审计日志</div>
+          <div class="sitem"><svg class="i"><use href="#a-gear"/></svg>标准与配置</div>
+        </div>
+        <div class="side-bottom"><div class="who"><div class="avatar-sm">赵</div><div><div class="nm">订单运营 · 赵可</div><div class="rl">订单运营角色</div></div></div></div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumb2"><span class="p">商品与联盟 /</span>联盟订单</div>
+          <div class="search-mini"><svg class="i" style="width:13px;height:13px"><use href="#a-search"/></svg>搜索联盟订单号 / click_id</div>
+          <div class="top-ic"><svg class="i" style="width:15px;height:15px"><use href="#a-bell"/></svg></div>
+          <div class="avatar-sm">赵</div>
+        </div>
+        <div class="content">
+          <div class="filters">
+            <div class="f-inp sel">平台：全部<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">状态：待确认<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">时间：近 30 天<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp"><svg class="i"><use href="#a-search"/></svg>用户 / 订单号</div>
+            <div class="sp"></div>
+            <button class="btn"><svg class="i"><use href="#a-refresh"/></svg>补拉订单</button>
+            <button class="btn"><svg class="i"><use href="#a-download"/></svg>导出对账单</button>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="k">待确认订单</div><div class="v">42</div><div class="s">预计佣金 ¥742.60</div></div>
+            <div class="mini-stat"><div class="k">本月有效佣金</div><div class="v">¥18,426.20</div><div class="s">较上月 ↑ 8.4%</div></div>
+            <div class="mini-stat"><div class="k">无法归因</div><div class="v" style="color:var(--red)">3</div><div class="s">进入人工核查队列</div></div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>联盟订单</th><th>平台</th><th>商品</th><th>用户</th><th class="rt">订单金额</th><th class="rt">有效佣金</th><th class="rt">用户返利</th><th>归因</th><th>状态</th><th style="width:96px">操作</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="nm">TB20261125008812</div><div class="sm">11-25 10:12</div></td><td><span class="tg o">淘宝</span></td>
+                  <td class="sm">婴儿恒温调奶器 1.2L</td><td class="sm">小满妈妈<br>U-10288</td>
+                  <td class="rt num">¥129.00</td><td class="rt num">¥6.45</td><td class="rt num">¥6.45</td>
+                  <td><span class="tg g">clk_8F3K2D</span></td><td><span class="st o">待确认</span></td>
+                  <td><div class="btn-row"><button class="btn sm">详情</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">JD20261125003210</div><div class="sm">11-25 09:40</div></td><td><span class="tg b">京东</span></td>
+                  <td class="sm">辅食硅胶软勺 2 支装</td><td class="sm">柚子爸爸<br>U-10431</td>
+                  <td class="rt num">¥29.90</td><td class="rt num">¥1.20</td><td class="rt num">¥1.20</td>
+                  <td><span class="tg g">clk_2M9XQ1</span></td><td><span class="st y">已结算</span></td>
+                  <td><div class="btn-row"><button class="btn sm">详情</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">PDD20261124007721</div><div class="sm">11-24 21:06</div></td><td><span class="tg o">拼多多</span></td>
+                  <td class="sm">婴儿手口湿巾 80 抽×6</td><td class="sm">小满妈妈<br>U-10288</td>
+                  <td class="rt num">¥19.90</td><td class="rt num">¥0.84</td><td class="rt num">¥0.80</td>
+                  <td><span class="tg g">clk_7T2B4N</span></td><td><span class="st g">已结算</span></td>
+                  <td><div class="btn-row"><button class="btn sm">详情</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">TB20261124006108</div><div class="sm">11-24 16:22</div></td><td><span class="tg o">淘宝</span></td>
+                  <td class="sm">宝宝成长纪念相册</td><td class="sm">柚子爸爸<br>U-10431</td>
+                  <td class="rt num">¥45.00</td><td class="rt num">¥0.00</td><td class="rt num">¥1.85</td>
+                  <td><span class="tg g">clk_5C8J0L</span></td><td><span class="st r">已失效</span></td>
+                  <td><div class="btn-row"><button class="btn sm">冲正</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">JD20261124001988</div><div class="sm">11-24 11:08</div></td><td><span class="tg b">京东</span></td>
+                  <td class="sm">婴儿洗衣液 1L 无香型</td><td class="sm" style="color:#A6402F">未识别</td>
+                  <td class="rt num">¥39.90</td><td class="rt num">¥1.60</td><td class="rt num">—</td>
+                  <td><span class="st r">归因缺失</span></td><td><span class="st n">待核查</span></td>
+                  <td><div class="btn-row"><button class="btn sm warm">人工匹配</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="nm">TB20261123004419</div><div class="sm">11-23 20:15</div></td><td><span class="tg o">淘宝</span></td>
+                  <td class="sm">婴儿防胀气奶瓶 240ml</td><td class="sm">小满妈妈<br>U-10288</td>
+                  <td class="rt num">¥88.00</td><td class="rt num">−¥2.40</td><td class="rt num">−¥2.40</td>
+                  <td><span class="tg g">clk_1Q6W3E</span></td><td><span class="st r">已冲正</span></td>
+                  <td><div class="btn-row"><button class="btn sm">流水</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager"><span>共 1,286 条</span><span class="b">‹</span><span class="b on">1</span><span class="b">2</span><span class="b">3</span><span class="b">›</span></div>
+          </div>
+          <div class="alert-box" style="margin-top:10px"><svg class="i"><use href="#a-alert"/></svg><span>订单以「平台 + 联盟订单号」幂等；无法可靠归因的订单不猜测绑定用户，进入人工/规则核查队列。退款与佣金调整生成差额流水，不覆盖历史。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A5 提现审核 -->
+  <div class="admin-wrap">
+    <div class="admin-cap"><b>A5</b> 财务 · 提现审核与双人复核<span>Withdraw Review</span></div>
+    <div class="admin">
+      <aside class="sidebar">
+        <div class="logo-row"><div class="logo-sm">芽</div><div><div class="nm">芽芽成长</div><div class="sb2">运营管理后台</div></div></div>
+        <div class="nav-group"><div class="g">概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-grid"/></svg>数据概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-chart"/></svg>经营分析</div>
+        </div>
+        <div class="nav-group"><div class="g">内容运营</div>
+          <div class="sitem"><svg class="i"><use href="#a-doc"/></svg>文章与专题</div>
+          <div class="sitem"><svg class="i"><use href="#a-bowl"/></svg>食谱与视频</div>
+          <div class="sitem"><svg class="i"><use href="#a-user"/></svg>用户与宝宝</div>
+        </div>
+        <div class="nav-group"><div class="g">商品与联盟</div>
+          <div class="sitem"><svg class="i"><use href="#a-bag"/></svg>商品管理</div>
+          <div class="sitem"><svg class="i"><use href="#a-refresh"/></svg>联盟订单</div>
+          <div class="sitem on"><svg class="i"><use href="#a-wallet"/></svg>返利与提现</div>
+        </div>
+        <div class="nav-group"><div class="g">系统</div>
+          <div class="sitem"><svg class="i"><use href="#a-shield"/></svg>角色权限</div>
+          <div class="sitem"><svg class="i"><use href="#a-lock"/></svg>审计日志</div>
+          <div class="sitem"><svg class="i"><use href="#a-gear"/></svg>标准与配置</div>
+        </div>
+        <div class="side-bottom"><div class="who"><div class="avatar-sm">郑</div><div><div class="nm">财务审核 · 郑霖</div><div class="rl">财务审核角色</div></div></div></div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumb2"><span class="p">商品与联盟 / 返利与提现 /</span>提现审核</div>
+          <div class="search-mini"><svg class="i" style="width:13px;height:13px"><use href="#a-search"/></svg>搜索提现单号 / 用户</div>
+          <div class="top-ic"><svg class="i" style="width:15px;height:15px"><use href="#a-bell"/></svg></div>
+          <div class="avatar-sm">郑</div>
+        </div>
+        <div class="content">
+          <div class="alert-box blue" style="margin-bottom:11px"><svg class="i"><use href="#a-lock"/></svg><span>资金操作需双人复核：初审通过后进入「待复核」，由另一位财务审核员确认才会发起支付；所有操作写入不可删除的审计日志。</span></div>
+          <div class="filters">
+            <div class="f-inp sel">状态：待初审<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">到账方式：微信零钱<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">金额区间：全部<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="sp"></div>
+            <span class="tg">今日已支付 ¥2,860.40</span>
+            <button class="btn"><svg class="i"><use href="#a-download"/></svg>导出</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th style="width:26px"><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></th><th>提现单号</th><th>用户</th><th class="rt">金额</th><th>方式 / 账户</th><th>实名</th><th>风控</th><th>申请时间</th><th>状态</th><th style="width:112px">操作</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                  <td><div class="nm">WD20261125000012</div><div class="sm">余额冻结成功</div></td><td class="sm">小满妈妈<br>U-10288</td>
+                  <td class="rt num">¥32.80</td><td class="sm">微信零钱<br>王**</td><td><span class="st g">已验证</span></td><td><span class="st g">通过</span></td><td class="num">10:26</td><td><span class="st o">待初审</span></td>
+                  <td><div class="btn-row"><button class="btn sm pri">初审</button><button class="btn sm warm">驳回</button></div></td>
+                </tr>
+                <tr>
+                  <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                  <td><div class="nm">WD20261125000011</div><div class="sm">余额冻结成功</div></td><td class="sm">柚子爸爸<br>U-10431</td>
+                  <td class="rt num">¥56.20</td><td class="sm">微信零钱<br>李**</td><td><span class="st g">已验证</span></td><td><span class="st g">通过</span></td><td class="num">09:58</td><td><span class="st b">待复核</span></td>
+                  <td><div class="btn-row"><button class="btn sm pri">复核</button></div></td>
+                </tr>
+                <tr>
+                  <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                  <td><div class="nm">WD20261124000038</div><div class="sm">支付处理中</div></td><td class="sm">安安妈妈<br>U-10502</td>
+                  <td class="rt num">¥120.00</td><td class="sm">微信零钱<br>张**</td><td><span class="st g">已验证</span></td><td><span class="st y">人工关注</span></td><td class="num">11-24</td><td><span class="st b">打款中</span></td>
+                  <td><div class="btn-row"><button class="btn sm">查单</button></div></td>
+                </tr>
+                <tr>
+                  <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                  <td><div class="nm">WD20261124000037</div><div class="sm">已解冻并退回余额</div></td><td class="sm">安安妈妈<br>U-10502</td>
+                  <td class="rt num">¥500.00</td><td class="sm">微信零钱<br>张**</td><td><span class="st g">已验证</span></td><td><span class="st r">拒绝</span></td><td class="num">11-24</td><td><span class="st n">已驳回</span></td>
+                  <td><div class="btn-row"><button class="btn sm">详情</button></div></td>
+                </tr>
+                <tr>
+                  <td><span style="width:13px;height:13px;border:1.4px solid #DDD7C9;border-radius:4px;display:inline-block"></span></td>
+                  <td><div class="nm">WD20261123000029</div><div class="sm">已打款</div></td><td class="sm">小满妈妈<br>U-10288</td>
+                  <td class="rt num">¥20.00</td><td class="sm">微信零钱<br>王**</td><td><span class="st g">已验证</span></td><td><span class="st g">通过</span></td><td class="num">11-23</td><td><span class="st g">已完成</span></td>
+                  <td><div class="btn-row"><button class="btn sm">凭证</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager"><span>共 86 条</span><span class="b">‹</span><span class="b on">1</span><span class="b">2</span><span class="b">›</span></div>
+          </div>
+          <div class="alert-box" style="margin-top:10px"><svg class="i"><use href="#a-alert"/></svg><span>提现流程：申请冻结可用余额 → 初审 → 复核 → 发起支付 → 成功扣减冻结 / 失败解冻；全部步骤幂等，重复提交不重复扣款。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A6 标准版本 -->
+  <div class="admin-wrap">
+    <div class="admin-cap"><b>A6</b> 系统 · 生长标准版本管理<span>Standards</span></div>
+    <div class="admin">
+      <aside class="sidebar">
+        <div class="logo-row"><div class="logo-sm">芽</div><div><div class="nm">芽芽成长</div><div class="sb2">运营管理后台</div></div></div>
+        <div class="nav-group"><div class="g">概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-grid"/></svg>数据概览</div>
+          <div class="sitem"><svg class="i"><use href="#a-chart"/></svg>经营分析</div>
+        </div>
+        <div class="nav-group"><div class="g">内容运营</div>
+          <div class="sitem"><svg class="i"><use href="#a-doc"/></svg>文章与专题</div>
+          <div class="sitem"><svg class="i"><use href="#a-bowl"/></svg>食谱与视频</div>
+          <div class="sitem"><svg class="i"><use href="#a-user"/></svg>用户与宝宝</div>
+        </div>
+        <div class="nav-group"><div class="g">商品与联盟</div>
+          <div class="sitem"><svg class="i"><use href="#a-bag"/></svg>商品管理</div>
+          <div class="sitem"><svg class="i"><use href="#a-refresh"/></svg>联盟订单</div>
+          <div class="sitem"><svg class="i"><use href="#a-wallet"/></svg>返利与提现</div>
+        </div>
+        <div class="nav-group"><div class="g">系统</div>
+          <div class="sitem"><svg class="i"><use href="#a-shield"/></svg>角色权限</div>
+          <div class="sitem"><svg class="i"><use href="#a-lock"/></svg>审计日志</div>
+          <div class="sitem on"><svg class="i"><use href="#a-gear"/></svg>标准与配置</div>
+        </div>
+        <div class="side-bottom"><div class="who"><div class="avatar-sm">超</div><div><div class="nm">超级管理员 · 周行</div><div class="rl">系统配置权限</div></div></div></div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div class="crumb2"><span class="p">系统 / 标准与配置 /</span>生长标准版本</div>
+          <div class="search-mini"><svg class="i" style="width:13px;height:13px"><use href="#a-search"/></svg>搜索标准代码 / 版本</div>
+          <div class="top-ic"><svg class="i" style="width:15px;height:15px"><use href="#a-bell"/></svg></div>
+          <div class="avatar-sm">周</div>
+        </div>
+        <div class="content">
+          <div class="filters">
+            <div class="f-inp sel">标准：WHO 2006<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="f-inp sel">状态：已生效<svg class="i"><use href="#a-down"/></svg></div>
+            <div class="sp"></div>
+            <button class="btn"><svg class="i"><use href="#a-download"/></svg>导出标准数据</button>
+            <button class="btn pri"><svg class="i"><use href="#a-plus"/></svg>导入新版本</button>
+          </div>
+
+          <div class="alert-box" style="margin-bottom:11px"><svg class="i"><use href="#a-alert"/></svg><span>标准升级不覆盖旧版本：历史记录按当时的标准版本与测量方式保留快照，保证百分位可追溯。导入需填写官方来源、批次、校验和与生效日期。</span></div>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>标准代码</th><th>标准 / 指标</th><th>版本</th><th>性别</th><th>年龄范围</th><th>测量方式</th><th>官方来源</th><th>校验和</th><th>生效日期</th><th>状态</th><th style="width:96px">操作</th></tr></thead>
+              <tbody>
+                <tr><td class="nm">WHO2006-LHFA-B</td><td>WHO 2006 身长/身高-年龄</td><td><span class="tg b">v1.0</span></td><td>男</td><td class="num">0–60 月</td><td>卧位 0–24 月</td><td class="sm">WHO Child Growth Standards</td><td class="sm num">a91f…3c2e</td><td class="num">2026-09-01</td><td><span class="st g">已生效</span></td><td><div class="btn-row"><button class="btn sm">查看</button></div></td></tr>
+                <tr><td class="nm">WHO2006-LHFA-G</td><td>WHO 2006 身长/身高-年龄</td><td><span class="tg b">v1.0</span></td><td>女</td><td class="num">0–60 月</td><td>卧位 0–24 月</td><td class="sm">WHO Child Growth Standards</td><td class="sm num">b73d…8a10</td><td class="num">2026-09-01</td><td><span class="st g">已生效</span></td><td><div class="btn-row"><button class="btn sm">查看</button></div></td></tr>
+                <tr><td class="nm">WHO2006-WFA-B</td><td>WHO 2006 体重-年龄</td><td><span class="tg b">v1.0</span></td><td>男</td><td class="num">0–120 月</td><td>—</td><td class="sm">WHO Child Growth Standards</td><td class="sm num">c14e…9f77</td><td class="num">2026-09-01</td><td><span class="st g">已生效</span></td><td><div class="btn-row"><button class="btn sm">查看</button></div></td></tr>
+                <tr><td class="nm">CN2015-HC-B</td><td>中国儿童头围-年龄</td><td><span class="tg b">v1.0</span></td><td>男</td><td class="num">0–84 月</td><td>—</td><td class="sm">中国儿童生长发育标准</td><td class="sm num">d22b…7e41</td><td class="num">2026-09-15</td><td><span class="st y">待生效</span></td><td><div class="btn-row"><button class="btn sm">校验</button></div></td></tr>
+                <tr><td class="nm">WHO2006-LHFA-B</td><td>WHO 2006 身长/身高-年龄</td><td><span class="tg">v0.9</span></td><td>男</td><td class="num">0–60 月</td><td>卧位 0–24 月</td><td class="sm">WHO Child Growth Standards</td><td class="sm num">8a0c…11bd</td><td class="num">2026-06-01</td><td><span class="st n">已停用</span></td><td><div class="btn-row"><button class="btn sm">对比</button></div></td></tr>
+              </tbody>
+            </table>
+            <div class="pager"><span>共 12 个版本</span><span class="b">‹</span><span class="b on">1</span><span class="b">2</span><span class="b">›</span></div>
+          </div>
+          <div class="grid-3" style="margin-top:11px">
+            <div class="panel"><div class="panel-h"><h3>算法口径</h3></div><div class="sm" style="line-height:1.7;color:var(--ink-2)">L≠0：Z=((X/M)^L−1)/(L×S)<br>L=0：Z=ln(X/M)/S<br>百分位 = Φ(Z)×100</div></div>
+            <div class="panel"><div class="panel-h"><h3>插值规则</h3></div><div class="sm" style="line-height:1.7;color:var(--ink-2)">按标准技术说明对年龄点插值；已对官方样例数据做单元测试对照。</div></div>
+            <div class="panel"><div class="panel-h"><h3>不可计算处理</h3></div><div class="sm" style="line-height:1.7;color:var(--ink-2)">超出年龄范围、异常值或 L/M/S 缺失时返回不可计算原因，不输出伪精确百分位。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

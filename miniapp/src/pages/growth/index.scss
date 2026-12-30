@@ -1,0 +1,246 @@
+@use '../../styles/tokens' as *;
+
+.baby-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 2px 12px;
+}
+
+.chart-card {
+  padding: 14px 14px 10px;
+}
+
+.seg.mini.grow {
+  width: auto;
+  flex: 1;
+}
+
+.chart-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.chart-value .v {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+
+.chart-value .unit {
+  font-size: 12px;
+  color: $ink-3;
+}
+
+.pct-badge {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: $green-50;
+  color: $green-700;
+  font-size: 11.5px;
+  font-weight: 600;
+  @include num;
+}
+
+.empty-chart {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $green-50;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+.pct-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: $r-md;
+  background: linear-gradient(120deg, #FFF3E6, #F6FBEE);
+  border: 1px solid rgba(171, 213, 130, .35);
+}
+
+.pct-num {
+  display: flex;
+  align-items: baseline;
+  flex: none;
+}
+
+.pct-num .big {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: $green-700;
+  line-height: 1;
+}
+
+.pct-num .small {
+  font-size: 11px;
+  color: $green-700;
+  margin-left: 2px;
+}
+
+.record-list {
+  padding: 4px 14px;
+}
+
+.record-row {
+  display: flex;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid $line;
+
+  &:last-child { border-bottom: 0; }
+}
+
+.date-col {
+  width: 40px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.date-col .d {
+  font-size: 12.5px;
+  font-weight: 600;
+  @include num;
+}
+
+.date-col .y {
+  font-size: 9.5px;
+  color: $ink-4;
+  margin-top: 1px;
+  @include num;
+}
+
+.line-col {
+  width: 10px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.line-col .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid $green-500;
+  flex: none;
+}
+
+.line-col .line {
+  width: 1px;
+  flex: 1;
+  background: $line;
+  margin-top: 3px;
+}
+
+.record-row:last-child .line-col .line {
+  display: none;
+}
+
+.record-row .val {
+  font-size: 16px;
+  font-weight: 650;
+  @include num;
+}
+
+.record-row .val .u {
+  font-size: 10px;
+  font-weight: 400;
+  color: $ink-3;
+  margin-left: 1px;
+}
+
+.record-row .val.soft {
+  color: $ink-2;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.record-row .note {
+  display: block;
+  font-size: 10.5px;
+  color: $ink-3;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* 录入表单 */
+.form-card {
+  padding: 2px 14px;
+}
+
+.form-card .seg {
+  margin: 12px 0 10px;
+}
+
+.form-card .helper {
+  margin: 0 0 10px;
+}
+
+.req {
+  color: $red;
+  margin-left: 2px;
+}
+
+.uploader {
+  width: 74px;
+  height: 74px;
+  border-radius: 12px;
+  border: 1.4px dashed $line-2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: $ink-4;
+  background: #FBFAF6;
+  margin: 6px 0 12px;
+  overflow: hidden;
+}
+
+.uploader .photo {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.ref-entry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.ref-entry .ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: $orange-100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.ref-entry-title {
+  display: block;
+  font-size: 13px;
+}

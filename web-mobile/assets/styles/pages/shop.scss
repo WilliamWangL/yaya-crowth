@@ -1,0 +1,76 @@
+@use '../tokens' as *;
+
+.shop-hero {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: $r-md;
+  background: linear-gradient(120deg, #FFF3E6, #F6FBEE);
+  border: 1px solid rgba(171, 213, 130, .3);
+}
+
+.shop-sub {
+  display: block;
+  color: $ink-3;
+  margin-top: 3px;
+}
+
+.shop-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFCFA3, #F4A063);
+  color: #fff;
+  font-size: 10.5px;
+  flex: none;
+  box-shadow: 0 6px 14px rgba(244, 160, 99, .24);
+}
+
+.chip-scroll {
+  margin: 12px -16px 0;
+  padding: 2px 16px;
+  white-space: nowrap;
+}
+
+.rebate-explain {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #FBF7EF;
+  margin: 12px 0;
+  color: $ink-3;
+}
+
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.prod-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.prod .tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.prod .price {
+  margin-top: auto;
+  padding-top: 4px;
+  flex-wrap: wrap;
+}
+
+.prod .sales {
+  margin-top: 3px;
+}

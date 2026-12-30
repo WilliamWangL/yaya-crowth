@@ -1,0 +1,55 @@
+server:
+  port: 18091
+  shutdown: graceful
+
+spring:
+  application:
+    name: yaya-affiliate-sync
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3308}/yaya_growth?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:yaya}
+    password: ${DB_PASSWORD:yaya_pass}
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 1
+  # 仅维护本服务自己的水位线表；业务表结构由主服务 Flyway 管理
+  sql:
+    init:
+      mode: always
+
+app:
+  sync:
+    # 轮询间隔与首启延迟
+    fixed-delay-ms: ${SYNC_FIXED_DELAY_MS:300000}
+    initial-delay-ms: ${SYNC_INITIAL_DELAY_MS:30000}
+    # 无水位线时回看时长 / 每次重叠窗口 / 距当前时间的安全滞后
+    lookback-hours: 24
+    overlap-minutes: 10
+    lag-seconds: 60
+    jd:
+      app-key: ${APP_JD_APP_KEY:}
+      secret-key: ${APP_JD_SECRET_KEY:}
+      gateway: ${APP_JD_GATEWAY:https://api.jd.com/routerjson}
+      # 京东订单行查询单次时间窗（分钟），接口要求小跨度
+      window-minutes: 5
+      page-size: 100
+    pdd:
+      client-id: ${APP_PDD_CLIENT_ID:}
+      client-secret: ${APP_PDD_CLIENT_SECRET:}
+      gateway: ${APP_PDD_GATEWAY:https://gw-api.pinduoduo.com/api/router}
+      window-minutes: 30
+      page-size: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.yaya.sync: INFO

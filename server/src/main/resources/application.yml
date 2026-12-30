@@ -1,0 +1,98 @@
+server:
+  # 8090 常被本机其它 docker 代理占用，本地开发使用 18090
+  port: 18090
+  shutdown: graceful
+
+spring:
+  application:
+    name: yaya-growth-server
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3308/yaya_growth?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: yaya
+    password: yaya_pass
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+app:
+  jwt:
+    # 生产环境必须通过环境变量 APP_JWT_SECRET 注入 32 字节以上随机密钥
+    secret: ${APP_JWT_SECRET:yaya-growth-dev-secret-please-change-in-production}
+    access-ttl-seconds: 604800
+    refresh-ttl-seconds: 2592000
+  wechat:
+    # 演示模式：不调用微信 code2session，直接使用请求中的 demoOpenid 或默认 demo_openid
+    demo-mode: true
+  affiliate:
+    # mock: 本地生成带 tracking 参数的占位推广链接；live: 调用各平台真实转链接口
+    mode: mock
+    # 演示跳转地址：mock 模式下指向本服务 /demo/affiliate/{platform}，
+    # 使 Web 端「转链后 302 直跳」可在本地完整验收；正式环境替换为各平台真实转链域名
+    demo-redirect-base: ${APP_AFFILIATE_DEMO_BASE:http://localhost:18090/demo/affiliate}
+    attribution-window-hours: 24
+    # 淘宝客只能按推广位/渠道归因
+    taobao:
+      adzone-id: "123456789"
+      relation-id: "0"
+    # 京东联盟开放平台（live 模式使用；密钥留空则回退 mock 演示链接）
+    jd:
+      app-key: ${APP_JD_APP_KEY:}
+      secret-key: ${APP_JD_SECRET_KEY:}
+      gateway: ${APP_JD_GATEWAY:https://api.jd.com/routerjson}
+    # 拼多多多多进宝（p-id 为推广位 ID，形如 12345678_123456789）
+    pdd:
+      client-id: ${APP_PDD_CLIENT_ID:}
+      client-secret: ${APP_PDD_CLIENT_SECRET:}
+      p-id: ${APP_PDD_PID:}
+      gateway: ${APP_PDD_GATEWAY:https://gw-api.pinduoduo.com/api/router}
+    # 联盟小程序跳转配置（appId 需与 miniapp/src/app.config.ts 的
+    # navigateToMiniProgramAppIdList 保持一致）
+    # path-template 支持 {redirectUrl} / {trackingValue} / {clickId} / {productId} / {title}
+    # 留空则不做小程序跳转，前端自动降级为复制链接
+    mini-programs:
+      jd:
+        app-id: wx91d27dbf599dff74
+        path-template: pages/union/proxy/proxy?spreadUrl={redirectUrl}
+      pdd:
+        app-id: wx32540bd863bff1f5
+        path-template: pages/goods/detail?goods_id={productId}&custom_parameters={trackingValue}
+      taobao:
+        # 淘宝链接在微信内无法直接打开，保留复制链接 / 淘口令兜底
+        app-id: ""
+        path-template: ""
+
+  web:
+    # 手机 Web 端（Nuxt SSR）站点地址，用于 302 失败页回跳与分享链接
+    base-url: ${APP_WEB_BASE_URL:http://localhost:3100}
+    # 后端对外地址，用于拼接 /go/{clickId} 中转链接
+    public-base-url: ${APP_WEB_PUBLIC_BASE_URL:http://localhost:18090}
+    # 演示阶段允许「手机号可空」的 Web 登录，正式环境置 false 并接入短信验证码
+    demo-login: ${APP_WEB_DEMO_LOGIN:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.yaya.growth: INFO

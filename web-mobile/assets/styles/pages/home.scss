@@ -1,0 +1,305 @@
+@use '../tokens' as *;
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #CBE9AC, #A8D37C);
+  color: $green-900;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  box-shadow: 0 6px 14px rgba(127, 178, 79, .26);
+}
+
+.login-tip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: $green-50;
+  border: 1px solid rgba(171, 213, 130, .35);
+  margin-bottom: 10px;
+}
+
+.switch-baby {
+  margin-left: auto;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  font-size: 10.5px;
+  color: $green-700;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid rgba(171, 213, 130, .35);
+  flex: none;
+}
+
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.seg.mini {
+  width: 132px;
+  padding: 2px;
+}
+
+.seg.mini .s {
+  font-size: 12px;
+  padding: 5px 0;
+}
+
+.pct-link {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  color: $green-700;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: $green-50;
+}
+
+.chart-legend .ml-auto {
+  margin-left: auto;
+  @include num;
+}
+
+.empty-chart {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $green-50;
+  border-radius: 12px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quick-grid .q {
+  background: #fff;
+  border-radius: 13px;
+  padding: 10px 6px 9px;
+  text-align: center;
+  box-shadow: $sh-1;
+  font-size: 11px;
+  color: $ink-2;
+}
+
+.quick-grid .ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: $green-100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 6px;
+}
+
+.quick-grid .ic.warm {
+  background: $orange-100;
+}
+
+.quick-grid.cols5 {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.quick-grid.cols5 .q {
+  padding: 9px 2px 8px;
+  font-size: 10.5px;
+  border-radius: 12px;
+}
+
+.quick-grid.cols5 .ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+
+.rcard .video-flag {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: rgba(34, 35, 31, .42);
+  color: #fff;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rebate-banner {
+  margin-top: 12px;
+  border-radius: $r-md;
+  padding: 14px 16px;
+  background: linear-gradient(120deg, #E4F2D0, #C7E4A6 58%, #ABD582);
+  color: $green-900;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.rebate-banner .mini-t {
+  color: rgba(59, 90, 28, .72);
+}
+
+.rb-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  font-size: 11.5px;
+  flex: none;
+}
+
+.rcard .meta .dot {
+  opacity: .5;
+}
+
+/* ===== 按设计稿重排：宝宝卡 / 今日数据 / 推荐卡 / 好物横滑 ===== */
+.nav-brand {
+  color: $green-700;
+  font-weight: 700;
+}
+
+.baby-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  margin-bottom: 0;
+  background: #fff;
+  border-radius: $r-md;
+  box-shadow: $sh-1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.baby-card .ava {
+  width: 46px;
+  height: 46px;
+  font-size: 17px;
+}
+
+.baby-name {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: $ink;
+  line-height: 1.3;
+}
+
+.baby-age {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: $ink-3;
+}
+
+.baby-nums {
+  flex: none;
+  display: flex;
+  gap: 16px;
+}
+
+.baby-nums .bn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.baby-nums .k {
+  font-size: 10.5px;
+  color: $ink-3;
+}
+
+.baby-nums .v {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: $green-700;
+  line-height: 1.2;
+  @include num;
+}
+
+.today-card {
+  margin-top: 12px;
+  padding: 14px 16px 16px;
+}
+
+.today-head {
+  margin-bottom: 12px;
+}
+
+.today-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.today-grid .tm {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.today-grid .k {
+  font-size: 11px;
+  color: $ink-3;
+}
+
+.today-grid .v {
+  font-size: 19px;
+  font-weight: 700;
+  color: $green-700;
+  line-height: 1.15;
+  @include num;
+}
+
+.today-grid .v .u,
+.baby-nums .v .u {
+  margin-left: 1px;
+  font-size: 10px;
+  font-weight: 500;
+  color: $ink-3;
+}
+
+.recipe-desc {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.recipe .foot .go {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  color: $green-700;
+  font-weight: 600;
+}
