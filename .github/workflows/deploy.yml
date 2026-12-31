@@ -1,4 +1,5 @@
-# 部署：push main → 构建镜像推 GHCR → SSH 服务器 docker compose 拉取更新
+# 部署：push main → 构建镜像推 GHCR 并导出压缩包 → SCP 传到服务器 docker load 离线加载更新
+# （国内服务器直连 GHCR blob 存储常超时，故不走服务器 pull，改为随 SCP 离线传镜像）
 # 另含小程序体验版自动上传（miniprogram-ci）
 #
 # 需在仓库 Settings → Secrets and variables → Actions 配置：
@@ -8,7 +9,7 @@
 #     DEPLOY_SSH_KEY         SSH 私钥（对应公钥加入服务器 authorized_keys）
 #     DEPLOY_PATH            服务器部署目录（内含手动维护的 .env，参考 deploy/.env.example）
 #     WEAPP_UPLOAD_PRIVATE_KEY  小程序代码上传密钥文件内容（公众平台「开发管理-开发设置」下载）
-#   镜像拉取复用 Actions 自带的 GITHUB_TOKEN（临时令牌，无需额外配置 PAT）
+#   镜像经 Actions 离线传输加载，服务器无需访问 GHCR，也无需配置拉取凭据
 #   Variables:
 #     WEAPP_APPID            小程序真实 AppID（配置后才会触发上传 job）
 #     WEAPP_API_BASE         小程序请求的公网后端地址（https，需配置 request 合法域名）
@@ -67,6 +68,17 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+      - name: 导出镜像压缩包（供服务器离线加载）
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${{ matrix.image }}:sha-${GITHUB_SHA::7}"
+          docker pull "$image"
+          docker save "$image" | gzip > "${{ matrix.image }}.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ matrix.image }}
+          path: ${{ matrix.image }}.tar.gz
+          retention-days: 1
+          compression-level: 0
 
   deploy:
     name: 部署到服务器
@@ -74,35 +86,37 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: read
     steps:
       - uses: actions/checkout@v4
       - id: tag
         run: |
           echo "image_tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           echo "image_namespace=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
-      - name: 同步 compose 编排文件
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: image-*
+          merge-multiple: true
+          path: .images
+      - name: 同步 compose 编排文件与镜像压缩包
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          source: deploy/docker-compose.yml
+          source: deploy/docker-compose.yml,.images/*.tar.gz
           target: ${{ secrets.DEPLOY_PATH }}
           strip_components: 1
-      - name: 拉取镜像并滚动更新
+      - name: 离线加载镜像并滚动更新
         uses: appleboy/ssh-action@v1.2.0
         env:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
           IMAGE_NAMESPACE: ${{ steps.tag.outputs.image_namespace }}
           IMAGE_TAG: ${{ steps.tag.outputs.image_tag }}
-          GHCR_USER: ${{ github.repository_owner }}
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: DEPLOY_PATH,IMAGE_NAMESPACE,IMAGE_TAG,GHCR_USER,GHCR_TOKEN
+          envs: DEPLOY_PATH,IMAGE_NAMESPACE,IMAGE_TAG
           script_stop: true
           script: |
             cd "$DEPLOY_PATH"
@@ -110,12 +124,19 @@ jobs:
               echo "缺少 $DEPLOY_PATH/.env，请参考仓库 deploy/.env.example 手动创建" >&2
               exit 1
             fi
-            # GITHUB_TOKEN 为临时令牌，仅在部署期间登录拉取镜像
-            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            # Docker Hub 基础镜像（mysql 等）走腾讯云内网加速，仅在未配置时写入
+            if [ ! -f /etc/docker/daemon.json ]; then
+              mkdir -p /etc/docker
+              printf '{"registry-mirrors":["https://mirror.ccs.tencentyun.com"]}\n' > /etc/docker/daemon.json
+              systemctl restart docker
+            fi
+            # 离线加载 Actions 构建好的镜像，避免服务器直连 GHCR 超时
+            for f in "$DEPLOY_PATH"/*.tar.gz; do
+              docker load -i "$f"
+              rm -f "$f"
+            done
             export IMAGE_NAMESPACE IMAGE_TAG
-            docker compose pull
             docker compose up -d
-            docker logout ghcr.io
             docker image prune -f
 
   miniapp-upload:
