@@ -7,9 +7,8 @@
 #     DEPLOY_USER            SSH 用户名
 #     DEPLOY_SSH_KEY         SSH 私钥（对应公钥加入服务器 authorized_keys）
 #     DEPLOY_PATH            服务器部署目录（内含手动维护的 .env，参考 deploy/.env.example）
-#     GHCR_PULL_TOKEN        服务器拉取镜像用 PAT（read:packages；镜像设为 public 可留空）
-#     GHCR_PULL_USER         PAT 所属 GitHub 用户名（可留空）
 #     WEAPP_UPLOAD_PRIVATE_KEY  小程序代码上传密钥文件内容（公众平台「开发管理-开发设置」下载）
+#   镜像拉取复用 Actions 自带的 GITHUB_TOKEN（临时令牌，无需额外配置 PAT）
 #   Variables:
 #     WEAPP_APPID            小程序真实 AppID（配置后才会触发上传 job）
 #     WEAPP_API_BASE         小程序请求的公网后端地址（https，需配置 request 合法域名）
@@ -73,6 +72,9 @@ jobs:
     name: 部署到服务器
     needs: build-images
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v4
       - id: tag
@@ -92,8 +94,8 @@ jobs:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
           IMAGE_NAMESPACE: ${{ github.repository_owner }}
           IMAGE_TAG: ${{ steps.tag.outputs.image_tag }}
-          GHCR_USER: ${{ secrets.GHCR_PULL_USER }}
-          GHCR_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
+          GHCR_USER: ${{ github.repository_owner }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
@@ -106,12 +108,12 @@ jobs:
               echo "缺少 $DEPLOY_PATH/.env，请参考仓库 deploy/.env.example 手动创建" >&2
               exit 1
             fi
-            if [ -n "$GHCR_TOKEN" ]; then
-              echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-            fi
+            # GITHUB_TOKEN 为临时令牌，仅在部署期间登录拉取镜像
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
             export IMAGE_NAMESPACE IMAGE_TAG
             docker compose pull
             docker compose up -d
+            docker logout ghcr.io
             docker image prune -f
 
   miniapp-upload:
